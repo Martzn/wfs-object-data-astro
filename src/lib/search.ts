@@ -2,30 +2,50 @@ import { defaultObjectType, type ObjectType } from "./objectTypes";
 import { defaultLocale, type Locale } from "../i18n/config";
 import { objectPath } from "../i18n/paths";
 
-export interface SearchObject {
-  id: string;
-  objectName: string;
-  description: string;
-  category: string;
-  district: string;
-  address: { street: string; postalCode: string; city: string };
-  url: string;
+import type { PublicObject } from "../types/objects";
+export type SearchObject = PublicObject;
+
+export const filterKeys = [
+  "q",
+  "district",
+  "municipality",
+  "location",
+  "ownership",
+  "minArea",
+  "maxArea",
+] as const;
+export type SearchCriteria = Record<(typeof filterKeys)[number], string>;
+export function emptyCriteria(): SearchCriteria {
+  return {
+    q: "",
+    district: "",
+    municipality: "",
+    location: "",
+    ownership: "",
+    minArea: "",
+    maxArea: "",
+  };
 }
 
-/** Only carry search criteria, never arbitrary URL parameters. */
+/** Only carry supported search criteria, never arbitrary URL parameters. */
 export function searchParams(params: URLSearchParams): URLSearchParams {
   const result = new URLSearchParams();
-  for (const key of ["q", "category", "district"]) {
+  for (const key of filterKeys) {
     const value = params.get(key);
     if (value?.trim()) result.set(key, value);
   }
   return result;
 }
 
-export function objectSearchUrl(id: string, params: URLSearchParams, locale: Locale = defaultLocale, type: ObjectType = defaultObjectType): string {
+export function objectSearchUrl(
+  id: string,
+  params: URLSearchParams,
+  locale: Locale = defaultLocale,
+  type: ObjectType = defaultObjectType,
+): string {
   const context = searchParams(params);
   const page = parsePage(params.get("page"));
-  if (context.size && page > 1) context.set("page", String(page));
+  if (page > 1) context.set("page", String(page));
   return `${objectPath(id, locale, type)}${context.size ? `?${context}` : ""}`;
 }
 
@@ -37,28 +57,76 @@ export function parsePage(value: string | null): number {
 }
 
 export function normalizeSearch(value: string): string {
-  return value.toLocaleLowerCase("de").normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+  return value
+    .toLocaleLowerCase("de")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss");
 }
 
-export function objectSearchText(object: Omit<SearchObject, "url">): string {
-  return normalizeSearch([
-      object.id, object.objectName, object.description, object.category,
-      object.district, object.address.street, object.address.postalCode, object.address.city,
-  ].join(" "));
+export function objectSearchText(object: SearchObject): string {
+  return normalizeSearch(
+    [
+      object.id,
+      object.name,
+      object.description,
+      object.category,
+      object.district,
+      object.municipality,
+      object.address.street,
+      object.address.postalCode,
+      object.address.city,
+    ].join(" "),
+  );
 }
 
-export function matchesSearch(text: string, category: string, district: string, params: URLSearchParams): boolean {
-  const query = params.get("q")?.trim() ?? "";
-  const selectedCategory = params.get("category") ?? "";
-  const selectedDistrict = params.get("district") ?? "";
-  if (!query && !selectedCategory && !selectedDistrict) return false;
-  if (selectedCategory && category !== selectedCategory) return false;
-  if (selectedDistrict && district !== selectedDistrict) return false;
-  return normalizeSearch(query).split(/\s+/).filter(Boolean).every((term) => text.includes(term));
+function areaBound(value: string): number | null {
+  if (!value.trim()) return null;
+  if (!/^\d+(?:[.,]\d+)?$/.test(value.trim())) return NaN;
+  const number = Number(value.trim().replace(",", "."));
+  return Number.isFinite(number) ? number : NaN;
 }
 
-export function filterObjects(objects: SearchObject[], query: string, category: string, district: string) {
-  const params = new URLSearchParams({ q: query, category, district });
-  return objects.filter((object) => matchesSearch(objectSearchText(object), object.category, object.district, params));
+export function validAreaRange(criteria: SearchCriteria): boolean {
+  const min = areaBound(criteria.minArea),
+    max = areaBound(criteria.maxArea);
+  return (
+    !Number.isNaN(min) &&
+    !Number.isNaN(max) &&
+    (min === null || max === null || min <= max)
+  );
+}
+
+export function filterObjects(
+  objects: SearchObject[],
+  criteria: SearchCriteria,
+) {
+  if (!validAreaRange(criteria)) return [];
+  const min = areaBound(criteria.minArea),
+    max = areaBound(criteria.maxArea);
+  const terms = normalizeSearch(criteria.q).split(/\s+/).filter(Boolean);
+  return objects.filter((object) => {
+    if (criteria.district && object.district !== criteria.district)
+      return false;
+    if (criteria.municipality && object.municipality !== criteria.municipality)
+      return false;
+    if (
+      criteria.location &&
+      object.details.locationCategory !== criteria.location
+    )
+      return false;
+    if (
+      criteria.ownership &&
+      object.details.ownershipCategory !== criteria.ownership
+    )
+      return false;
+    const area = object.details.totalAreaM2;
+    // Unknown sizes do not match a requested size range.
+    if ((min !== null || max !== null) && (area === null || area <= 0))
+      return false;
+    if (min !== null && area !== null && area < min) return false;
+    if (max !== null && area !== null && area > max) return false;
+    const text = objectSearchText(object);
+    return terms.every((term) => text.includes(term));
+  });
 }

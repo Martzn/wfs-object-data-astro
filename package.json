@@ -13,7 +13,9 @@
     "prebuild": "node scripts/sync-navigation.mjs",
     "sync:navigation": "node scripts/sync-navigation.mjs",
     "sync:assets": "node scripts/sync-navigation.mjs --assets",
-    "sync:styles": "node scripts/sync-chrome-styles.mjs"
+    "sync:styles": "node scripts/sync-chrome-styles.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/vue": "^7.0.3",
@@ -23,5 +25,9 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2"
   }
 }

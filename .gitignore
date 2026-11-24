@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Shared formatter settings (override global editor ignores)
+!.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

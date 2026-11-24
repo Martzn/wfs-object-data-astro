@@ -1,4 +1,4 @@
 export default {
-  database: 'Tourismusobjekte',
-  retry: 'Erneut laden',
+  database: "Tourismusobjekte",
+  retry: "Erneut laden",
 };

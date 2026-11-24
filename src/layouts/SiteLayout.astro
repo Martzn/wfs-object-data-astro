@@ -1,67 +1,114 @@
 ---
-import { translate } from '../i18n/messages';
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { defaultLocale, type Locale } from '../i18n/config';
-interface Props { title: string; locale?: Locale }
+import { translate } from "../i18n/messages";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { defaultLocale, type Locale } from "../i18n/config";
+interface Props {
+  title: string;
+  locale?: Locale;
+}
 const { title, locale = defaultLocale } = Astro.props;
 const t = translate(locale).layout;
 ---
+
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/brand/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/brand/favicon-16x16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/brand/apple-touch-icon.png"
+    />
     <meta name="theme-color" content="#7db414" />
     <link rel="stylesheet" href="/brand/original/chrome.css" />
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">{t.skip}</a>
+    <a class="skip-link" href="#main-content">
+      {t.skip}
+    </a>
     <Header locale={locale} />
-    <main id="main-content" tabindex="-1"><slot /></main>
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
     <Footer locale={locale} />
   </body>
 </html>
 <script>
   function closeMenus(except?: Element) {
-    document.querySelectorAll('.site-chrome [data-chrome-toggle]').forEach(toggle => {
-      if (toggle === except) return;
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.parentElement?.classList.remove('open');
-    });
+    document
+      .querySelectorAll(".site-chrome [data-chrome-toggle]")
+      .forEach((toggle) => {
+        if (toggle === except) return;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.parentElement?.classList.remove("open");
+      });
   }
-  document.addEventListener('click', event => {
+  document.addEventListener("click", (event) => {
     const target = event.target as Element;
-    const toggle = target.closest('[data-chrome-toggle]');
+    const toggle = target.closest("[data-chrome-toggle]");
     if (toggle) {
       event.preventDefault();
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      const open = toggle.getAttribute("aria-expanded") !== "true";
       closeMenus();
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.parentElement?.classList.toggle('open', open);
-    } else if (!target.closest('.site-chrome .dropdown-menu')) closeMenus();
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.parentElement?.classList.toggle("open", open);
+    } else if (!target.closest(".site-chrome .dropdown-menu")) closeMenus();
   });
-  document.addEventListener('keydown', event => {
+  document.addEventListener("keydown", (event) => {
     const target = event.target as HTMLElement;
-    if (event.key === 'Escape') {
-      const toggle = target.closest('.open')?.querySelector<HTMLElement>('[data-chrome-toggle]');
+    if (event.key === "Escape") {
+      const toggle = target
+        .closest(".open")
+        ?.querySelector<HTMLElement>("[data-chrome-toggle]");
       closeMenus();
       toggle?.focus();
     }
-    if (event.key === ' ' && target.matches('[data-chrome-toggle]')) {
+    if (event.key === " " && target.matches("[data-chrome-toggle]")) {
       event.preventDefault();
       target.click();
     }
   });
 </script>
 <style>
-body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; }
-main { flex: 1; width: 100%; max-width: var(--container-width); margin: 0 auto; }
-.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: 1rem; background: white; color: var(--text-color); }
-.skip-link:focus { top: 1rem; }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 20;
+    padding: 1rem;
+    background: white;
+    color: var(--text-color);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
 </style>

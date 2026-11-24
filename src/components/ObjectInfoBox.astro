@@ -1,0 +1,61 @@
+---
+interface Props {
+  title: string;
+  rows: { label: string; value: string | null }[];
+}
+const { title, rows } = Astro.props;
+const populated = rows.filter((row) => row.value !== null && row.value !== "");
+---
+
+{populated.length > 0 && (
+  <section class="box info-box">
+    <h3>{title}</h3>
+    <dl>
+      {populated.map((row) => (
+        <div class="info-row">
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+<style>
+  .info-box {
+    padding: 30px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  h3 {
+    margin-top: 0;
+  }
+  dl {
+    margin-bottom: 0;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 15px;
+    padding: 2px 0;
+  }
+  .info-row:last-child {
+    padding-bottom: 0;
+  }
+  dt,
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  @container (max-width: 340px) {
+    .info-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+    }
+  }
+  @media (max-width: 480px) {
+    .info-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+    }
+  }
+</style>

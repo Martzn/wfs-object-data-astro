@@ -1,108 +1,300 @@
 <script setup lang="ts">
-import { searchPath } from "../i18n/paths";
-import { searchParams } from "../lib/search";
-import { defaultObjectType, objectTypes, type ObjectType } from "../lib/objectTypes";
-import { translate } from "../i18n/messages";
 import { computed } from "vue";
-import { objectSearchUrl, PAGE_SIZE } from "../lib/search";
+
+import SearchSelect from "./SearchSelect.vue";
+import { defaultLocale, type Locale } from "../i18n/config";
+import { searchPath } from "../i18n/paths";
+import {
+  defaultObjectType,
+  objectTypes,
+  type ObjectType,
+} from "../lib/objectTypes";
+import { translate } from "../i18n/messages";
+import { objectSearchUrl, PAGE_SIZE, searchParams } from "../lib/search";
 import { useObjectSearch } from "../lib/useObjectSearch";
 
-import { defaultLocale, type Locale } from "../i18n/config";
-const props = withDefaults(defineProps<{ locale?: Locale; type?: ObjectType }>(), { locale: defaultLocale, type: defaultObjectType });
+const props = withDefaults(
+  defineProps<{ locale?: Locale; type?: ObjectType }>(),
+  { locale: defaultLocale, type: defaultObjectType },
+);
 const t = computed(() => translate(props.locale).search);
 const common = computed(() => translate(props.locale).common);
 
-const { criteria, objects, loading, error, ready, params, active, matches, load, reset,
-  page, pageCount, pagedMatches, goToPage } = useObjectSearch(true, props.locale, props.type);
+const {
+  criteria,
+  objects,
+  loading,
+  error,
+  ready,
+  params,
+  matches,
+  load,
+  reset,
+  page,
+  pageCount,
+  pagedMatches,
+  goToPage,
+  submit,
+  invalidArea,
+} = useObjectSearch(true, props.locale, props.type);
+
 function sectionUrl(type: ObjectType) {
   const filters = searchParams(params.value);
-  return `${searchPath(props.locale, type)}${filters.size ? `?${filters}` : ''}`;
+  return `${searchPath(props.locale, type)}${filters.size ? `?${filters}` : ""}`;
 }
-function options(key: "category" | "district") {
-  return [...new Set([...objects.value.map(object => object[key]), criteria[key]])]
-    .filter(Boolean).sort((a, b) => a.localeCompare(b, props.locale));
+
+function options(key: "district" | "municipality" | "location" | "ownership") {
+  const records =
+    key === "municipality" && criteria.district
+      ? objects.value.filter((object) => object.district === criteria.district)
+      : objects.value;
+  const values = records.map((object) =>
+    key === "location"
+      ? object.details.locationCategory
+      : key === "ownership"
+        ? object.details.ownershipCategory
+        : object[key],
+  );
+  return [...new Set([...values, criteria[key]])]
+    .filter(
+      (value): value is string => typeof value === "string" && value.length > 0,
+    )
+    .sort((a, b) => a.localeCompare(b, props.locale));
 }
-const categories = computed(() => options("category"));
+
 const districts = computed(() => options("district"));
+const municipalities = computed(() => options("municipality"));
+const locations = computed(() => options("location"));
+const owners = computed(() => options("ownership"));
+
+function changeDistrict(value: string) {
+  criteria.district = value;
+  criteria.municipality = "";
+}
+
+function pageUrl(number: number) {
+  const context = new URLSearchParams(params.value);
+  if (number > 1) context.set("page", String(number));
+  else context.delete("page");
+  return `${searchPath(props.locale, props.type)}${context.size ? `?${context}` : ""}`;
+}
 </script>
 
 <template>
   <nav :aria-label="t.objectTypes">
     <ul class="nav nav-tabs big-tabs">
-      <li v-for="type in objectTypes" :key="type" :class="{ active: type === props.type }">
-        <a :href="sectionUrl(type)" :aria-current="type === props.type ? 'page' : undefined">
+      <li
+        v-for="type in objectTypes"
+        :key="type"
+        :class="{ active: type === props.type }"
+      >
+        <a
+          :href="sectionUrl(type)"
+          :aria-current="type === props.type ? 'page' : undefined"
+        >
           {{ t.types[type] }}
         </a>
       </li>
     </ul>
   </nav>
   <section class="object-search">
-    <form role="search" @submit.prevent @reset.prevent="reset">
+    <form role="search" @submit.prevent="submit" @reset.prevent="reset">
       <fieldset :disabled="!ready || loading || !!error">
-        <legend>{{ t.searchTitle }}</legend>
+        <legend class="sr-only">{{ t.searchTitle }}</legend>
         <div class="fields">
-          <label class="query">{{ t.query }}
-            <input v-model="criteria.q" type="search" name="q" :placeholder="t.queryPlaceholder" />
+          <label class="query">
+            <span class="sr-only">{{ t.query }}</span>
+            <input
+              v-model="criteria.q"
+              class="form-control"
+              type="search"
+              name="q"
+              :placeholder="t.queryPlaceholder"
+            />
           </label>
-          <label>{{ t.category }}
-            <select v-model="criteria.category" name="category">
-              <option value="">{{ t.allCategories }}</option>
-              <option v-for="value in categories" :key="value" :value="value">{{ value }}</option>
-            </select>
+          <SearchSelect
+            :model-value="criteria.district"
+            @update:model-value="changeDistrict"
+            name="district"
+            :label="t.district"
+            :placeholder="t.allDistricts"
+            :options="districts"
+          />
+          <SearchSelect
+            v-model="criteria.municipality"
+            name="municipality"
+            :label="t.municipality"
+            :placeholder="t.allMunicipalities"
+            :options="municipalities"
+          />
+          <label
+            ><span class="sr-only">{{ t.minArea }}</span>
+            <input
+              v-model="criteria.minArea"
+              class="form-control"
+              type="number"
+              min="0"
+              step="any"
+              name="minArea"
+              :placeholder="t.minArea"
+            />
           </label>
-          <label>{{ t.district }}
-            <select v-model="criteria.district" name="district">
-              <option value="">{{ t.allDistricts }}</option>
-              <option v-for="value in districts" :key="value" :value="value">{{ value }}</option>
-            </select>
+          <label
+            ><span class="sr-only">{{ t.maxArea }}</span>
+            <input
+              v-model="criteria.maxArea"
+              class="form-control"
+              type="number"
+              min="0"
+              step="any"
+              name="maxArea"
+              :placeholder="t.maxArea"
+            />
           </label>
-          <button type="reset">{{ t.reset }}</button>
+          <SearchSelect
+            v-model="criteria.location"
+            name="location"
+            :label="t.location"
+            :placeholder="t.allLocations"
+            :options="locations"
+          />
+          <SearchSelect
+            v-model="criteria.ownership"
+            name="ownership"
+            :label="t.ownership"
+            :placeholder="t.allOwnerships"
+            :options="owners"
+          />
+        </div>
+        <div class="search-actions">
+          <button type="submit" class="btn btn-default kwec-filter-submit">
+            {{ t.submit }}
+          </button>
+          <button
+            type="reset"
+            class="no-style icon-spinner11 icon-padding-right"
+          >
+            <span>{{ t.reset }}</span>
+          </button>
         </div>
       </fieldset>
     </form>
     <p role="status" aria-live="polite">
       <template v-if="error">{{ error }}</template>
-      <template v-else-if="loading">{{ t.loading }}</template>
-      <template v-else-if="!active">{{ t.searchPrompt }}</template>
-      <template v-else-if="matches.length">{{ t.resultSummary(matches.length, (page - 1) * PAGE_SIZE + 1, Math.min(page * PAGE_SIZE, matches.length)) }}</template>
+      <template v-else-if="!ready || loading">{{ t.loading }}</template>
+      <template v-else-if="invalidArea">{{ t.invalidArea }}</template>
+      <template v-else-if="matches.length">{{
+        t.resultSummary(
+          matches.length,
+          (page - 1) * PAGE_SIZE + 1,
+          Math.min(page * PAGE_SIZE, matches.length),
+        )
+      }}</template>
       <template v-else>{{ t.noResults }}</template>
     </p>
     <button v-if="error" type="button" @click="load">{{ common.retry }}</button>
-    <table v-if="active && !loading && !error" class="resultTable" :aria-label="t.results">
-      <thead>
-        <tr>
-          <th>{{ t.name }}</th>
-          <th>{{ t.address }}</th>
-          <th>{{ t.category }}</th>
-          <th>{{ t.district }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="object in pagedMatches" :key="object.id">
-          <td><a :href="objectSearchUrl(object.id, params, props.locale, props.type)">{{ object.objectName }}</a></td>
-          <td>{{ object.address.street }}, {{ object.address.postalCode }} {{ object.address.city }}</td>
-          <td>{{ object.category }}</td>
-          <td>{{ object.district }}</td>
-        </tr>
-      </tbody>
-    </table>
-    <nav v-if="active && !loading && !error && pageCount > 1" class="pagination" :aria-label="t.resultPages">
-      <a v-if="page > 1" @click="goToPage(1)">&laquo;</a>
-      <a v-if="page > 1" @click="goToPage(page + 1)">&#8249;</a>
-      <a v-for="number in pageCount" @click="goToPage(number)" :class="{ active: number === page }">{{ number }}</a>
-      <a v-if="page < pageCount" @click="goToPage(page + 1)">&#8250;</a>
-      <a v-if="page < pageCount" @click="goToPage(pageCount)">&raquo;</a>
+    <div
+      v-if="ready && !loading && !error && !invalidArea"
+      class="results-scroll"
+      tabindex="0"
+      :aria-label="t.results"
+    >
+      <table class="resultTable" :aria-label="t.results">
+        <thead>
+          <tr>
+            <th>{{ t.name }}</th>
+            <th>{{ t.address }}</th>
+            <th>{{ t.totalArea }}</th>
+            <th>{{ t.district }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="object in pagedMatches" :key="object.id">
+            <td>
+              <a
+                :href="
+                  objectSearchUrl(object.id, params, props.locale, props.type)
+                "
+                >{{ object.name }}</a
+              >
+            </td>
+            <td>
+              {{
+                [
+                  object.address.street,
+                  [object.address.postalCode, object.address.city]
+                    .filter(Boolean)
+                    .join(" "),
+                ]
+                  .filter(Boolean)
+                  .join(", ")
+              }}
+            </td>
+            <td>
+              {{
+                object.details.totalAreaM2 === null
+                  ? "–"
+                  : `${object.details.totalAreaM2.toLocaleString(props.locale)} m²`
+              }}
+            </td>
+            <td>{{ object.district }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <nav
+      v-if="ready && !loading && !error && !invalidArea && pageCount > 1"
+      class="pagination"
+      :aria-label="t.resultPages"
+    >
+      <a
+        v-if="page > 1"
+        :href="pageUrl(1)"
+        @click.prevent="goToPage(1)"
+        :aria-label="t.firstPage"
+        >&laquo;</a
+      >
+      <a
+        v-if="page > 1"
+        :href="pageUrl(page - 1)"
+        @click.prevent="goToPage(page - 1)"
+        :aria-label="t.previousPage"
+        >&#8249;</a
+      >
+      <a
+        v-for="number in pageCount"
+        :key="number"
+        :href="pageUrl(number)"
+        @click.prevent="goToPage(number)"
+        :class="{ active: number === page }"
+        :aria-current="number === page ? 'page' : undefined"
+        >{{ number }}</a
+      >
+      <a
+        v-if="page < pageCount"
+        :href="pageUrl(page + 1)"
+        @click.prevent="goToPage(page + 1)"
+        :aria-label="t.nextPage"
+        >&#8250;</a
+      >
+      <a
+        v-if="page < pageCount"
+        :href="pageUrl(pageCount)"
+        @click.prevent="goToPage(pageCount)"
+        :aria-label="t.lastPage"
+        >&raquo;</a
+      >
     </nav>
   </section>
 </template>
 
 <style scoped>
-.object-search { 
+.object-search {
   background: #fff;
   padding: var(--space-default);
-  color: var(--text-color); 
+  color: var(--text-color);
 }
-.pagination { 
+.pagination {
   margin-top: var(--space-default);
   text-align: center;
 
@@ -119,19 +311,56 @@ const districts = computed(() => options("district"));
   }
 }
 
-button:disabled { opacity: 0.4; cursor: default; }
-fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
-.fields { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
-label { display: grid; gap: 0.5rem; flex: 1 1 180px; min-width: 0; }
-.query { flex: 2 1 260px; }
-input, select, button {
-  box-sizing: border-box; min-height: 44px; padding: 0.65rem;
-  font: inherit; border: 1px solid #777; border-radius: 4px;
-  background: white; color: inherit;
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
-input, select { width: 100%; min-width: 0; }
-button { cursor: pointer; border: none; background: #000; color: #fff;}
-:is(input, select, button):focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; }
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+}
+label {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+.form-control {
+  height: 40px;
+  border-radius: 0;
+  box-shadow: none;
+  border-color: #e1e1e1;
+}
+.search-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  margin: 30px 0;
+}
+.search-actions .no-style {
+  color: var(--text-color);
+}
+.results-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 991px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
 .resultTable {
   width: 100%;
   border: none;
@@ -161,11 +390,17 @@ button { cursor: pointer; border: none; background: #000; color: #fff;}
   td {
     padding: 8px var(--space-default);
   }
-  
-  a { color: inherit; text-underline-offset: 3px; }
+
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
   a:hover {
     color: var(--primary-color);
-  } 
-  a:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; }
+  }
+  a:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+  }
 }
 </style>

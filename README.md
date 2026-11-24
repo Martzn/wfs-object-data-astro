@@ -77,11 +77,11 @@ Externe Menüinhalte liegen in `src/data/navigation.de.json` und
 werden anhand der endgültigen URL nach Weiterleitungen aufgelöst.
 
 Alle Inhaltsseiten haben ein Sprachpräfix: `/de/areas/`, `/de/properties/` und die entsprechenden englischen Pfade.
-Detailseiten liegen beispielsweise unter `/de/areas/objects/OBJ-0001/`.
+Detailseiten liegen beispielsweise unter `/de/areas/detail/area-60-005-260/`.
 `src/i18n/paths.ts` erzeugt diese Pfade zentral, auch für Suchlinks und Rücksprünge.
 Die statischen Routen unter `src/pages/[locale]/` werden für die aktivierten
-Sprachen erzeugt. `/objects.json` bleibt ein gemeinsam genutzter Datenendpunkt;
-die darin enthaltenen URLs zeigen auf die Standardsprache.
+Sprachen erzeugt. `/areas.json` und `/properties.json` liefern die beiden sprachunabhängigen
+Suchdatenbestände. Detail-URLs werden mit Sprache und Bereich erzeugt.
 
 `/` leitet über Astros i18n-Konfiguration (`redirectToDefaultLocale: true`)
 auf `/de/` weiter; `/de/` und `/en/` leiten zur jeweiligen Flächensuche
@@ -127,11 +127,66 @@ Name und Version dieser Anwendung statt der KWeC-Versionsangabe der Quelle.
 
 Die Suche besitzt zwei verlinkbare Reiter: `areas` (Flächen) und `properties`
 (Immobilien). `src/lib/objectTypes.ts` definiert die Bereiche, den Standard
-`areas` und die Datenendpunkte. Vorerst laden beide Reiter dieselben Beispieldaten
-von `/objects.json`; die Quellen können später unabhängig angepasst werden.
-Detailseiten werden momentan für beide Bereiche aus den Beispieldaten erzeugt.
+`areas` und die Datenendpunkte. Die Reiter laden getrennte Daten von `/areas.json` und `/properties.json`.
+Detailseiten werden aus dem jeweiligen JSON-Datenbestand erzeugt.
 
 Beim Reiterwechsel bleiben Suchfilter erhalten und die Seitennummer wird
 zurückgesetzt. Detailnavigation, Rücksprung und Sprachwahl erhalten den Bereich.
 Die Reiter sind normale Navigationslinks und funktionieren auch ohne JavaScript;
 die eigentliche Suche benötigt JavaScript.
+
+### Aktuelle JSON-Daten
+
+Die Website verwendet die gespeicherten öffentlichen JSON-Dateien
+`data/published/areas.json` (75 Flächen) und `data/published/properties.json`
+(73 Immobilien). `src/lib/objects.ts` lädt diese Daten für Anzahl und Detailseiten;
+die Suche lädt dieselben Datensätze über `/areas.json` bzw. `/properties.json`.
+Die Sprachvarianten verwenden dieselben unveränderten Objektinhalte.
+
+Es gibt derzeit keinen Importer und keine automatische Verarbeitung der CSVs.
+Die internen JSON-Snapshots unter `data/normalized/` sowie die übrigen JSON-Dateien
+bleiben erhalten, werden aber nicht für die öffentlichen Seiten verwendet.
+Die ursprünglichen CSV-Dateien bleiben als Arbeitsunterlagen erhalten.
+`data/objects.json` ist ein ungenutzter Beispieldatenbestand.
+
+Die Suche bietet Freitext (inklusive Gemeinde), Landkreis, Gemeinde,
+Gesamtfläche von/bis, Lage und Eigentumskategorie.
+Die Gemeindeauswahl richtet sich nach dem gewählten Landkreis. Änderungen
+werden mit „Suchen“ angewendet; „Zurücksetzen“ zeigt alle Datensätze ab Seite 1.
+Ohne Filter wird ebenfalls sofort die erste Ergebnisseite mit zehn Treffern
+angezeigt. Die Blätternavigation und Detail-Rücksprünge erhalten die Seite auch
+ohne gesetzte Filter.
+
+Flächenbereiche beziehen sich auf `totalAreaM2`; fehlende oder nicht positive
+Größen werden bei einem gesetzten Größenfilter nicht berücksichtigt. Ungültige
+Bereiche werden mit einem Hinweis zurückgewiesen. Die Filter stehen als
+`q`, `district`, `municipality`, `minArea`, `maxArea`, `location` und
+`ownership` in der URL.
+
+Selects verwenden das Erscheinungsbild der Original-Selectric-Felder mit
+nativen, per Tastatur bedienbaren Auswahllisten; zusätzliches jQuery ist nicht
+erforderlich. Buttons verwenden die vorhandenen Original-CSS-Klassen. Bei Flächen wird keine Kategorieauswahl angezeigt, weil alle aktuellen
+Einträge dieselbe Kategorie besitzen. Die Trefferliste zeigt die Gesamtfläche.
+Fehlende Werte bleiben leer bzw. werden mit einem Gedankenstrich dargestellt.
+Detailseiten zeigen vorhandene Objektangaben in getrennten Boxenreihen.
+Karten nutzen Koordinaten, sofern vorhanden, ansonsten Straße, PLZ und Ort.
+Ohne Straße wird nur der Ort dargestellt und entsprechend gekennzeichnet.
+Die Google-Maps-Einbettung sucht die Adresse beim Kartendienst; daraus werden
+keine Koordinaten in unsere JSON-Dateien geschrieben und die genaue Objektlage
+ist ohne Koordinaten nicht garantiert. Interne Rohdaten und Verantwortliche werden nicht ausgeliefert.
+
+## Einheitliche Formatierung
+
+Prettier formatiert die unterstützten Projektdateien, einschließlich Astro, Vue,
+TypeScript, JavaScript, JSON, Markdown und CSS. Die gemeinsamen Regeln stehen in
+`.prettierrc.json`; Astro-Dateien verwenden `prettier-plugin-astro`.
+
+- `npm run format`: Dateien automatisch formatieren.
+- `npm run format:check`: Formatierung prüfen, ohne Dateien zu ändern (auch für CI).
+
+Build-Ausgaben, Abhängigkeiten, importierte Markenassets, generierte Menüdaten
+und die npm-Lockdatei sind über `.prettierignore` ausgenommen.
+CSV-Dateien werden von Prettier nicht unterstützt.
+
+VS Code empfiehlt die Erweiterung `esbenp.prettier-vscode`. Mit installierter
+Erweiterung wird beim Speichern automatisch die Projektkonfiguration verwendet.

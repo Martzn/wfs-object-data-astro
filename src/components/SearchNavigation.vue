@@ -5,68 +5,112 @@ import { computed } from "vue";
 import { objectSearchUrl } from "../lib/search";
 import { useObjectSearch } from "../lib/useObjectSearch";
 import { defaultLocale, type Locale } from "../i18n/config";
-const props = withDefaults(defineProps<{ objectId: string; locale?: Locale; type?: ObjectType }>(), { locale: defaultLocale, type: defaultObjectType });
+const props = withDefaults(
+  defineProps<{
+    objectId: string;
+    title: string;
+    locale?: Locale;
+    type?: ObjectType;
+  }>(),
+  { locale: defaultLocale, type: defaultObjectType },
+);
 const t = computed(() => translate(props.locale).search);
 const common = computed(() => translate(props.locale).common);
-const { matches, params, active, backUrl, loading, error, load } = useObjectSearch(false, props.locale, props.type);
-const index = computed(() => matches.value.findIndex(object => object.id === props.objectId));
-const previous = computed(() => index.value > 0 ? matches.value[index.value - 1] : undefined);
-const next = computed(() => index.value >= 0 ? matches.value[index.value + 1] : undefined);
+const { matches, params, ready, backUrl, loading, error, load } =
+  useObjectSearch(false, props.locale, props.type);
+const index = computed(() =>
+  matches.value.findIndex((object) => object.id === props.objectId),
+);
+const previous = computed(() =>
+  index.value > 0 ? matches.value[index.value - 1] : undefined,
+);
+const next = computed(() =>
+  index.value >= 0 ? matches.value[index.value + 1] : undefined,
+);
 </script>
 
 <template>
-  <nav class="search-navigation" :aria-label="t.searchNavigation">
-    <template v-if="active">
-      <button v-if="error" type="button" @click="load">{{ common.retry }}</button>
-      <div v-else-if="!loading" class="neighbors">
-        <a v-if="previous" :href="objectSearchUrl(previous.id, params, props.locale, props.type)" :title="previous.objectName">←</a>
-        {{ index + 1 }} / {{ matches.length }}
-        <a v-if="next" :href="objectSearchUrl(next.id, params, props.locale, props.type)" :title="next.objectName">→</a>
-      </div>
-    </template>
-  </nav>
-  <div class="content">
-    <a :href="backUrl" class="back-button">{{ t.backToSearch }}</a>
+  <div class="detail-heading padding-top-large">
+    <div class="box headline">
+      <h1>{{ title }}</h1>
+      <nav
+        class="text-right kwec-detail-pagination"
+        :aria-label="t.searchNavigation"
+      >
+        <button
+          v-if="error"
+          type="button"
+          class="btn btn-default"
+          @click="load"
+        >
+          {{ common.retry }}
+        </button>
+        <ul v-else class="pagination" :aria-busy="!ready || loading">
+          <li :class="{ disabled: !previous }">
+            <a
+              v-if="previous"
+              :href="
+                objectSearchUrl(previous.id, params, props.locale, props.type)
+              "
+              :title="previous.name"
+              :aria-label="t.previousPage"
+              ><i class="icon-arrow-left" aria-hidden="true"></i></a
+            ><span v-else aria-hidden="true"
+              ><i class="icon-arrow-left"></i
+            ></span>
+          </li>
+          <li>
+            <span>{{
+              ready && !loading && index >= 0
+                ? `${index + 1} / ${matches.length}`
+                : "– / –"
+            }}</span>
+          </li>
+          <li :class="{ disabled: !next }">
+            <a
+              v-if="next"
+              :href="objectSearchUrl(next.id, params, props.locale, props.type)"
+              :title="next.name"
+              :aria-label="t.nextPage"
+              ><i class="icon-arrow-right" aria-hidden="true"></i></a
+            ><span v-else aria-hidden="true"
+              ><i class="icon-arrow-right"></i
+            ></span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="detail-services box-gray">
+    <a :href="backUrl" class="btn btn-primary back-button"
+      ><i class="icon-padding icon-arrow-left" aria-hidden="true"></i
+      >{{ t.backToSearch }}</a
+    >
   </div>
 </template>
 
 <style scoped>
-a { text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; }
-button { padding: 0.65rem; font: inherit; cursor: pointer; }
-
-nav {
-  background: var(--primary-color);
-  color: #fff;
-  padding: 0 var(--space-default) var(--space-default) var(--space-default);
-  text-align: right;
-
-  a {
-    color: #fff;
-  }
+h1 {
+  overflow-wrap: anywhere;
 }
-
-.content {
-  background: var(--background-color);
-  padding: var(--space-default);
+.detail-services {
+  padding: 30px;
 }
-
-.back-button {
-  background: var(--primary-color);
-  color: #fff;
-  display: inline-block;
+.detail-heading .pagination {
   margin-bottom: 0;
-  font-weight: normal;
-  text-align: center;
-  vertical-align: middle;
-  touch-action: manipulation;
-  cursor: pointer;
-  background-image: none;
-  border: 1px solid transparent;
-  white-space: nowrap;
-  padding: 6px 12px;
-  font-size: 13px;
-  line-height: 1.42857143;
-  border-radius: 0;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .detail-services {
+    padding: 30px 15px;
+  }
+  .back-button {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
 </style>

@@ -1,14 +1,32 @@
-import { defaultObjectType, objectSources, type ObjectType } from "./objectTypes";
+import {
+  defaultObjectType,
+  objectSources,
+  type ObjectType,
+} from "./objectTypes";
 import { searchPath } from "../i18n/paths";
 import { translate } from "../i18n/messages";
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from "vue";
-import { filterObjects, searchParams, parsePage, PAGE_SIZE, type SearchObject } from "./search";
+import {
+  filterObjects,
+  searchParams,
+  parsePage,
+  PAGE_SIZE,
+  filterKeys,
+  emptyCriteria,
+  validAreaRange,
+  type SearchObject,
+} from "./search";
 
 import { defaultLocale, type Locale } from "../i18n/config";
 
 /** Shared search state for the search form and detail navigation. */
-export function useObjectSearch(syncUrl = false, locale: Locale = defaultLocale, type: ObjectType = defaultObjectType) {
-  const criteria = reactive({ q: "", category: "", district: "" });
+export function useObjectSearch(
+  syncUrl = false,
+  locale: Locale = defaultLocale,
+  type: ObjectType = defaultObjectType,
+) {
+  const criteria = reactive(emptyCriteria());
+  const appliedCriteria = reactive(emptyCriteria());
   const objects = ref<SearchObject[]>([]);
   const loading = ref(false);
   const error = ref("");
@@ -17,25 +35,38 @@ export function useObjectSearch(syncUrl = false, locale: Locale = defaultLocale,
   const loaded = ref(false);
   let restoring = false;
   const controller = new AbortController();
-  const active = computed(() => searchParams(new URLSearchParams(criteria)).size > 0);
-  const matches = computed(() => filterObjects(objects.value, criteria.q, criteria.category, criteria.district));
-  const pageCount = computed(() => Math.max(1, Math.ceil(matches.value.length / PAGE_SIZE)));
-  const page = computed(() => !active.value ? 1 : loaded.value
-    ? Math.min(requestedPage.value, pageCount.value) : requestedPage.value);
-  const pagedMatches = computed(() => matches.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE));
+  const active = computed(
+    () => searchParams(new URLSearchParams(appliedCriteria)).size > 0,
+  );
+  const matches = computed(() => filterObjects(objects.value, appliedCriteria));
+  const pageCount = computed(() =>
+    Math.max(1, Math.ceil(matches.value.length / PAGE_SIZE)),
+  );
+  const page = computed(() =>
+    loaded.value
+      ? Math.min(requestedPage.value, pageCount.value)
+      : requestedPage.value,
+  );
+  const pagedMatches = computed(() =>
+    matches.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE),
+  );
   const params = computed(() => {
-    const result = searchParams(new URLSearchParams(criteria));
-    if (result.size && page.value > 1) result.set("page", String(page.value));
+    const result = searchParams(new URLSearchParams(appliedCriteria));
+    if (page.value > 1) result.set("page", String(page.value));
     return result;
   });
-  const backUrl = computed(() => `${searchPath(locale, type)}${params.value.size ? `?${params.value}` : ""}`);
+  const backUrl = computed(
+    () =>
+      `${searchPath(locale, type)}${params.value.size ? `?${params.value}` : ""}`,
+  );
 
   function restore() {
     restoring = true;
     const url = new URL(location.href);
-    for (const key of ["q", "category", "district"] as const) {
+    for (const key of filterKeys) {
       criteria[key] = url.searchParams.get(key) ?? "";
     }
+    Object.assign(appliedCriteria, criteria);
     requestedPage.value = parsePage(url.searchParams.get("page"));
     restoring = false;
   }
@@ -44,25 +75,32 @@ export function useObjectSearch(syncUrl = false, locale: Locale = defaultLocale,
     loading.value = true;
     error.value = "";
     try {
-      const response = await fetch(objectSources[type], { signal: controller.signal });
+      const response = await fetch(objectSources[type], {
+        signal: controller.signal,
+      });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       objects.value = await response.json();
       loaded.value = true;
     } catch {
-      if (!controller.signal.aborted) error.value = translate(locale).search.loadError;
+      if (!controller.signal.aborted)
+        error.value = translate(locale).search.loadError;
     } finally {
       loading.value = false;
     }
   }
 
-  watch(criteria, () => {
-    if (!restoring) requestedPage.value = 1;
-  }, { flush: "sync" });
+  watch(
+    appliedCriteria,
+    () => {
+      if (!restoring) requestedPage.value = 1;
+    },
+    { flush: "sync" },
+  );
 
   watch(params, () => {
     if (!syncUrl || !ready.value) return;
     const url = new URL(location.href);
-    for (const key of ["q", "category", "district", "page"]) {
+    for (const key of [...filterKeys, "page"]) {
       const value = params.value.get(key);
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
@@ -75,20 +113,43 @@ export function useObjectSearch(syncUrl = false, locale: Locale = defaultLocale,
     restore();
     ready.value = true;
     window.addEventListener("popstate", restore);
-    if (syncUrl || active.value) void load();
+    void load();
   });
   onUnmounted(() => {
     controller.abort();
     window.removeEventListener("popstate", restore);
   });
 
+  const invalidArea = computed(() => !validAreaRange(appliedCriteria));
+  function submit() {
+    Object.assign(appliedCriteria, criteria);
+    requestedPage.value = 1;
+  }
   function reset() {
-    Object.assign(criteria, { q: "", category: "", district: "" });
+    Object.assign(criteria, emptyCriteria());
+    Object.assign(appliedCriteria, criteria);
     requestedPage.value = 1;
   }
   function goToPage(value: number) {
     requestedPage.value = Math.max(1, Math.min(value, pageCount.value));
   }
-  return { criteria, objects, loading, error, ready, params, active, matches, backUrl, load, reset,
-    page, pageCount, pagedMatches, goToPage };
+  return {
+    criteria,
+    objects,
+    loading,
+    error,
+    ready,
+    params,
+    active,
+    matches,
+    backUrl,
+    load,
+    reset,
+    page,
+    pageCount,
+    pagedMatches,
+    goToPage,
+    submit,
+    invalidArea,
+  };
 }

@@ -1,8 +1,8 @@
 ---
-import { locales } from '../../i18n/config';
-import { searchPath } from '../../i18n/paths';
+import { locales } from "../../i18n/config";
+import { searchPath } from "../../i18n/paths";
 export function getStaticPaths() {
-  return locales.map(locale => ({ params: { locale }, props: { locale } }));
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props;
 return Astro.redirect(searchPath(locale));

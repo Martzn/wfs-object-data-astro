@@ -1,9 +1,9 @@
-export const objectTypes = ['areas', 'properties'] as const;
+export const objectTypes = ["areas", "properties"] as const;
 export type ObjectType = (typeof objectTypes)[number];
-export const defaultObjectType: ObjectType = 'areas';
+export const defaultObjectType: ObjectType = "areas";
 
-// Both sections use the current sample data until separate sources are available.
+// Separate static datasets for the two search sections.
 export const objectSources: Record<ObjectType, string> = {
-  areas: '/objects.json',
-  properties: '/objects.json',
+  areas: "/areas.json",
+  properties: "/properties.json",
 };

@@ -1,0 +1,340 @@
+---
+import ObjectInfoBox from "../../../../components/ObjectInfoBox.astro";
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+import { getObjects } from "../../../../lib/objects";
+import SearchNavigation from "../../../../components/SearchNavigation.vue";
+
+import { locales } from "../../../../i18n/config";
+import { searchPath } from "../../../../i18n/paths";
+import { translate } from "../../../../i18n/messages";
+
+import { objectTypes } from "../../../../lib/objectTypes";
+
+export async function getStaticPaths() {
+  const datasets = await Promise.all(
+    objectTypes.map(async (type) => ({
+      type,
+      objects: await getObjects(type),
+    })),
+  );
+  return locales.flatMap((locale) =>
+    datasets.flatMap(({ type, objects }) =>
+      objects.map((object) => ({
+        params: { locale, type, id: object.id },
+        props: { object, locale, type },
+      })),
+    ),
+  );
+}
+
+const { object, locale, type } = Astro.props;
+const t = translate(locale).objectDetails;
+const layout = translate(locale).layout;
+const details = object.details;
+const number = (value: number | null) =>
+  value !== null && value > 0 ? value.toLocaleString(locale) : null;
+const area = (value: number | null) =>
+  number(value) ? `${number(value)} m²` : null;
+const money = (value: number | null) =>
+  value !== null && value > 0
+    ? new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 2,
+      }).format(value)
+    : null;
+const locationRows = [
+  { label: t.location, value: details.locationCategory },
+  ...(object.type === "areas"
+    ? [{ label: t.cadastralDistrict, value: object.details.cadastralDistrict }]
+    : []),
+];
+const featureRows = [
+  { label: t.ownership, value: details.ownershipCategory },
+  { label: t.status, value: details.status },
+  { label: t.reference, value: object.sourceId },
+  { label: t.totalArea, value: area(details.totalAreaM2) },
+  { label: t.availableArea, value: area(details.availableAreaM2) },
+  ...(object.type === "properties"
+    ? [
+        { label: t.category, value: object.category },
+        {
+          label: t.constructionYear,
+          value: object.details.constructionYear
+            ? String(object.details.constructionYear)
+            : null,
+        },
+        { label: t.condition, value: object.details.buildingCondition },
+      ]
+    : [
+        { label: t.smallestArea, value: area(object.details.smallestAreaM2) },
+        { label: t.largestArea, value: area(object.details.largestAreaM2) },
+        { label: t.netArea, value: area(object.details.netBuildingAreaM2) },
+        { label: t.usableArea, value: area(object.details.usableAreaM2) },
+      ]),
+];
+const conditionRows = [
+  { label: t.transaction, value: details.transactionType },
+  ...(object.type === "properties"
+    ? [
+        {
+          label: t.purchasePrice,
+          value: money(object.details.purchasePriceEur),
+        },
+        { label: t.rentMin, value: money(object.details.rentPerM2MinEur) },
+        { label: t.rentMax, value: money(object.details.rentPerM2MaxEur) },
+      ]
+    : [
+        {
+          label: t.purchasePriceMin,
+          value: money(object.details.purchasePriceMinEur),
+        },
+        {
+          label: t.purchasePriceMax,
+          value: money(object.details.purchasePriceMaxEur),
+        },
+        {
+          label: t.pricePerM2Min,
+          value: money(object.details.purchasePricePerM2MinEur),
+        },
+        {
+          label: t.pricePerM2Max,
+          value: money(object.details.purchasePricePerM2MaxEur),
+        },
+      ]),
+];
+const planningRows = [
+  { label: t.landUse, value: details.landUseCategory },
+  { label: t.landUseStatus, value: details.landUsePlanningStatus },
+  ...(object.type === "areas"
+    ? [
+        {
+          label: t.developmentPlan,
+          value: object.details.developmentPlanCategory,
+        },
+        {
+          label: t.developmentStatus,
+          value: object.details.developmentPlanStatus,
+        },
+        { label: t.usageType, value: object.details.usageType },
+        { label: t.usageCategory, value: object.details.usageCategory },
+        { label: t.usageNotes, value: object.details.usageNotes },
+      ]
+    : []),
+];
+const address = [
+  object.address.street,
+  object.address.postalCode,
+  object.address.city,
+]
+  .filter(Boolean)
+  .join(", ");
+const mapQuery = object.coordinates
+  ? `${object.coordinates.latitude},${object.coordinates.longitude}`
+  : object.address.city
+    ? `${address}, Sachsen, Deutschland`
+    : null;
+const mapUrl = mapQuery
+  ? `https://maps.google.com/maps?${new URLSearchParams({ q: mapQuery, z: object.address.street || object.coordinates ? "15" : "12", output: "embed", hl: locale })}`
+  : null;
+const mapLink = mapQuery
+  ? `https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: mapQuery })}`
+  : null;
+---
+
+<SiteLayout title={object.name} locale={locale}>
+  <SearchNavigation
+    objectId={object.id}
+    title={object.name}
+    locale={locale}
+    type={type}
+    client:load
+  />
+  <div class="detail-content box-gray">
+    <div class:list={["detail-overview", { "without-map": !mapUrl }]}>
+      <section class="box address-card">
+        <h3>{t.addressBox}</h3>
+        <address>
+          {object.address.street && <div>{object.address.street}</div>}
+          <div>
+            {[object.address.postalCode, object.address.city]
+              .filter(Boolean)
+              .join(" ")}
+          </div>
+        </address>
+        {object.municipality && <p>{object.municipality}</p>}
+        {object.district && <p>{object.district}</p>}
+      </section>
+      <section class="box contact-card">
+        <h3>{t.generalContact}</h3>
+        <p>{layout.company}</p>
+        <address>
+          Bertolt-Brecht-Allee 22
+          <br />
+          01309 Dresden
+        </address>
+        <h3>{t.contact}</h3>
+        <div>
+          {layout.phone}: <a href="tel:+4935121380">+49 (351) 2138-0</a>
+        </div>
+        <a
+          href="mailto:info@wfs.saxony.de"
+          class="icon-envelope-o icon-padding"
+        >
+          info@wfs.saxony.de
+        </a>
+      </section>
+      {mapUrl && (
+        <section class="map">
+          <iframe
+            title={`${t.mapLocation}: ${object.name}`}
+            src={mapUrl}
+            width="100%"
+            height="300"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          {!object.coordinates && (
+            <p class="map-hint">
+              {object.address.street ? t.mapHint : t.mapCityHint}
+            </p>
+          )}
+        </section>
+      )}
+    </div>
+    <div class="detail-information">
+      <div class="main-information">
+        <ObjectInfoBox
+          title={t.featuresBox}
+          rows={[...locationRows, ...featureRows]}
+        />
+        <ObjectInfoBox title={t.conditionsBox} rows={conditionRows} />
+        {object.description && (
+          <section class="box description">
+            <h3>{t.descriptionBox}</h3>
+            <p>{object.description}</p>
+          </section>
+        )}
+      </div>
+      <section class="box links related-links">
+        <div class="teaser">
+          <h2 class="icon-link">{t.furtherInformation}</h2>
+          <div class="content">
+            <ul class="list-group">
+              {mapLink && (
+                <li class="list-group-item">
+                  <div class="icon-arrow-right icon-padding">
+                    <a href={mapLink} target="_blank" rel="noopener noreferrer">
+                      {t.openMap}
+                    </a>
+                  </div>
+                </li>
+              )}
+              <li class="list-group-item">
+                <div class="icon-arrow-right icon-padding">
+                  <a href={searchPath(locale, type)}>{t.backToSection}</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="detail-information planning-row">
+      <ObjectInfoBox title={t.planningBox} rows={planningRows} />
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .detail-content {
+    padding: 0 30px 30px;
+  }
+  .detail-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: stretch;
+  }
+  .detail-overview.without-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .detail-overview > section {
+    min-width: 0;
+  }
+  .detail-overview h3:first-child {
+    margin-top: 0;
+  }
+  address {
+    font-style: normal;
+  }
+  .address-card p {
+    margin-bottom: 10px;
+  }
+  .contact-card a {
+    overflow-wrap: anywhere;
+  }
+  .detail-information {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+  }
+  .planning-row {
+    margin-top: 30px;
+  }
+  .main-information {
+    display: grid;
+    gap: 15px;
+    min-width: 0;
+  }
+  .related-links {
+    min-height: 100%;
+    padding: 30px;
+  }
+  .map {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .map iframe {
+    flex: 1;
+    min-height: 300px;
+  }
+  .map-hint {
+    margin: 0;
+    padding: 15px;
+    background: #fff;
+    font-size: 12px;
+    color: #7d7d7d;
+  }
+  iframe {
+    display: block;
+    border: 0;
+  }
+  @media (max-width: 991px) {
+    .detail-overview {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .map {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 767px) {
+    .detail-overview,
+    .detail-overview.without-map,
+    .detail-information {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .related-links {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 480px) {
+    .detail-content {
+      padding: 0 15px 30px;
+    }
+  }
+</style>

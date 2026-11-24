@@ -1,0 +1,2973 @@
+{
+  "schemaVersion": 1,
+  "warnings": [
+    {
+      "type": "areas",
+      "row": 2,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 2,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 3,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 3,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 4,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 4,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 5,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 5,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 6,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 6,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 7,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 7,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 8,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 8,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 9,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 9,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 10,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 10,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 11,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 11,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 12,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 12,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 13,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 13,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 14,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 14,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 15,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 15,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 16,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 16,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 17,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 17,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 18,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 18,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 19,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 19,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 20,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 20,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/05/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 21,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 21,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 22,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 22,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 23,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 23,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 24,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 24,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 25,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 25,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/02/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 26,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 26,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/04/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 27,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 27,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 28,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 28,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/02/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 29,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 29,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 30,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 30,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 31,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 31,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 32,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 32,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 33,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 33,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 34,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 34,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 35,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 35,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 36,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 36,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/05/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 37,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 37,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 38,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 38,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 39,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 39,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 40,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 40,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/02/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 41,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 41,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 42,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 42,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 43,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 43,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 44,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 44,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 45,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 45,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/05/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 46,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 46,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 47,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 47,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 48,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 48,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 49,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 49,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 50,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 50,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 51,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 51,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 52,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 52,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 53,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 53,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 54,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 54,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 55,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 55,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 56,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 56,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 57,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 57,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 58,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 58,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 59,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 59,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 60,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 60,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 61,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 61,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 62,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 62,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 63,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 63,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 64,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 64,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 65,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 65,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 66,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 66,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 67,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 67,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/04/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 68,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 68,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 69,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 69,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/05/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 70,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 70,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/04/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 71,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 71,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 72,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 72,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 73,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 73,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 74,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 74,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 75,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 75,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 76,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 76,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 77,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 77,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 78,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 78,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 79,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 79,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 80,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 80,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 81,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 81,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 82,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 82,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 83,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 83,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 84,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 84,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 85,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 85,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 86,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 86,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 87,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 87,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 88,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 88,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 89,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 89,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 90,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 90,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 91,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 91,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/04/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 92,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 92,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 93,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 93,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 94,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 94,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 95,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 95,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 96,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 96,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 97,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 97,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 98,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 98,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 99,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "areas",
+      "row": 99,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 2,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 2,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 3,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 3,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 4,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 4,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 5,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 5,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 6,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 6,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 7,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 7,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 8,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 8,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 9,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 9,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 10,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 10,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 11,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 11,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 12,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 12,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 13,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 13,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 14,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 14,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/05/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 15,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 15,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 16,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 16,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 17,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 17,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 18,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 18,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/04/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 19,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 19,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 20,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 20,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 21,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 21,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 22,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 22,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 23,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 23,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 24,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 24,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 25,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 25,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 26,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/10/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 26,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 27,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 27,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 28,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 28,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 29,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 29,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 30,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 30,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 31,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 31,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 32,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 32,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 33,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 33,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 34,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 34,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 35,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 35,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 36,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 36,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 37,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 37,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 38,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 38,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 39,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 39,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 40,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 40,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 41,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 41,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 42,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 42,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 43,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 43,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 44,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 44,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 45,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/12/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 45,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 46,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 46,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 47,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 47,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 48,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 48,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 49,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 49,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 50,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 50,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 51,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 51,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 52,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 52,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 53,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 53,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 54,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 54,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 55,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 55,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 56,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 56,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 57,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 57,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 58,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 58,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 59,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 59,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 60,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 60,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 61,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 61,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 62,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 62,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 63,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 63,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 64,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 64,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 65,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 65,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 66,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 66,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 67,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 67,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 68,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 68,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 69,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 69,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 70,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 70,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 71,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 71,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 72,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 72,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 73,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 73,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 74,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 74,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 75,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 75,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 76,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 76,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 77,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 77,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 78,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 78,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 79,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 79,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/01/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 80,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 80,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 81,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 81,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 82,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 82,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 83,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 83,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 84,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 84,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 85,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 85,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 86,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 86,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 87,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 87,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 88,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 88,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 89,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 89,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 90,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 90,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 91,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 91,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 92,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 92,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 93,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 93,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 94,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 94,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 95,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 95,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 96,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 96,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 97,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 97,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 98,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 98,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 99,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 99,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 100,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 100,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 101,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 101,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 102,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/08/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 102,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 103,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 103,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/04/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 104,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 104,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 105,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 105,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 106,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 106,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 107,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/11/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 107,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 108,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 108,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 109,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 109,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/07/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 110,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/06/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 110,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/09/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 111,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 111,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 112,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 112,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 113,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 113,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 114,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 114,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 115,
+      "field": "Erfasst am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    },
+    {
+      "type": "properties",
+      "row": 115,
+      "field": "Geändert am",
+      "code": "invalid-date",
+      "value": "DD/03/YYYY"
+    }
+  ]
+}
