@@ -54,7 +54,7 @@ export default {
   noResults: "Keine Treffer. Bitte ändere den Suchbegriff oder die Filter.",
   results: "Suchergebnisse",
   name: "Name",
-  address: "Adresse",
+  city: "Gemeinde/Ort",
   resultPages: "Ergebnisseiten",
   searchNavigation: "Navigation im Suchergebnis",
   backToSearch: "zurück zu den Suchergebnissen",

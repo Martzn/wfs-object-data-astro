@@ -264,9 +264,9 @@ function pageUrl(number: number) {
         <thead>
           <tr>
             <th>{{ t.name }}</th>
-            <th>{{ t.address }}</th>
-            <th>{{ t.totalArea }}</th>
+            <th>{{ t.city }}</th>
             <th>{{ t.district }}</th>
+            <th>{{ t.totalArea }}</th>
           </tr>
         </thead>
         <tbody>
@@ -281,17 +281,9 @@ function pageUrl(number: number) {
                 {{ object.name }}&nbsp;
               </a>
             </td>
+            <td>{{ object.district }}</td>
             <td>
-              {{
-                [
-                  object.address.street,
-                  [object.address.postalCode, object.address.city]
-                    .filter(Boolean)
-                    .join(" "),
-                ]
-                  .filter(Boolean)
-                  .join(", ")
-              }}
+              {{ object.address.city || "–" }}
             </td>
             <td>
               {{
@@ -300,7 +292,6 @@ function pageUrl(number: number) {
                   : `${object.details.totalAreaM2.toLocaleString(props.locale)} m²`
               }}
             </td>
-            <td>{{ object.district }}</td>
           </tr>
         </tbody>
       </table>
