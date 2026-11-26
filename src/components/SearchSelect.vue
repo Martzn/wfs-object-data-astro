@@ -4,7 +4,7 @@ defineProps<{
   name: string;
   label: string;
   placeholder: string;
-  options: string[];
+  options: (string | { value: string; label: string })[];
 }>();
 const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 </script>
@@ -21,8 +21,12 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
         "
       >
         <option value="">{{ placeholder }}</option>
-        <option v-for="option in options" :key="option" :value="option">
-          {{ option }}
+        <option
+          v-for="option in options"
+          :key="typeof option === 'string' ? option : option.value"
+          :value="typeof option === 'string' ? option : option.value"
+        >
+          {{ typeof option === "string" ? option : option.label }}
         </option>
       </select>
     </span>

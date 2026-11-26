@@ -1,4 +1,9 @@
 export default {
+  maxMotorwayKm: "Entfernung zur Autobahn (maximal)",
+  maxAirportKm: "Entfernung zum Flughafen (maximal)",
+  distanceOption: (value: string) => `≤ ${value} km`,
+  invalidDistance: "Bitte geben Sie gültige maximale Entfernungen ab 0 km an.",
+
   municipality: "Gemeinde",
   allMunicipalities: "Alle Gemeinden",
   location: "Lage",

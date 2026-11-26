@@ -254,7 +254,8 @@ Die Reiter sind normale Navigationslinks und funktionieren auch ohne JavaScript;
 die eigentliche Suche benötigt JavaScript.
 
 Die Suche bietet Freitext (inklusive Gemeinde), Landkreis, Gemeinde,
-Gesamtfläche von/bis, Lage und Eigentumskategorie.
+Gesamtfläche von/bis, Lage, Eigentumskategorie sowie maximale Entfernungen
+zu Autobahn und Flughafen (Auswahl: 2, 5, 10, 20 oder 50 km).
 Die Gemeindeauswahl richtet sich nach dem gewählten Landkreis. Änderungen
 werden mit „Suchen“ angewendet; „Zurücksetzen“ zeigt alle Datensätze ab Seite 1.
 Ohne Filter wird ebenfalls sofort die erste Ergebnisseite mit zehn Treffern
@@ -264,8 +265,11 @@ ohne gesetzte Filter.
 Flächenbereiche beziehen sich auf `totalAreaM2`; fehlende oder nicht positive
 Größen werden bei einem gesetzten Größenfilter nicht berücksichtigt. Ungültige
 Bereiche werden mit einem Hinweis zurückgewiesen. Die Filter stehen als
-`q`, `district`, `municipality`, `minArea`, `maxArea`, `location` und
-`ownership` in der URL.
+`q`, `district`, `municipality`, `minArea`, `maxArea`, `location`,
+`ownership`, `maxMotorwayKm` und `maxAirportKm` in der URL.
+Entfernungsgrenzen sind inklusive; bei mehreren Anschlüssen genügt ein
+passender Anschluss innerhalb der Grenze. Fehlende Entfernungen erfüllen
+einen gesetzten Filter nicht. Beide Entfernungsfilter werden mit UND verknüpft.
 
 Selects verwenden das Erscheinungsbild der Original-Selectric-Felder mit
 nativen, per Tastatur bedienbaren Auswahllisten; zusätzliches jQuery ist nicht

@@ -13,6 +13,8 @@ export const filterKeys = [
   "ownership",
   "minArea",
   "maxArea",
+  "maxMotorwayKm",
+  "maxAirportKm",
 ] as const;
 export type SearchCriteria = Record<(typeof filterKeys)[number], string>;
 export function emptyCriteria(): SearchCriteria {
@@ -24,6 +26,8 @@ export function emptyCriteria(): SearchCriteria {
     ownership: "",
     minArea: "",
     maxArea: "",
+    maxMotorwayKm: "",
+    maxAirportKm: "",
   };
 }
 
@@ -80,7 +84,7 @@ export function objectSearchText(object: SearchObject): string {
   );
 }
 
-function areaBound(value: string): number | null {
+function numericBound(value: string): number | null {
   if (!value.trim()) return null;
   if (!/^\d+(?:[.,]\d+)?$/.test(value.trim())) return NaN;
   const number = Number(value.trim().replace(",", "."));
@@ -88,8 +92,8 @@ function areaBound(value: string): number | null {
 }
 
 export function validAreaRange(criteria: SearchCriteria): boolean {
-  const min = areaBound(criteria.minArea),
-    max = areaBound(criteria.maxArea);
+  const min = numericBound(criteria.minArea),
+    max = numericBound(criteria.maxArea);
   return (
     !Number.isNaN(min) &&
     !Number.isNaN(max) &&
@@ -97,13 +101,22 @@ export function validAreaRange(criteria: SearchCriteria): boolean {
   );
 }
 
+export function validDistances(criteria: SearchCriteria): boolean {
+  return (
+    !Number.isNaN(numericBound(criteria.maxMotorwayKm)) &&
+    !Number.isNaN(numericBound(criteria.maxAirportKm))
+  );
+}
+
 export function filterObjects(
   objects: SearchObject[],
   criteria: SearchCriteria,
 ) {
-  if (!validAreaRange(criteria)) return [];
-  const min = areaBound(criteria.minArea),
-    max = areaBound(criteria.maxArea);
+  if (!validAreaRange(criteria) || !validDistances(criteria)) return [];
+  const min = numericBound(criteria.minArea),
+    max = numericBound(criteria.maxArea);
+  const maxMotorway = numericBound(criteria.maxMotorwayKm);
+  const maxAirport = numericBound(criteria.maxAirportKm);
   const terms = normalizeSearch(criteria.q).split(/\s+/).filter(Boolean);
   return objects.filter((object) => {
     if (criteria.district && object.district !== criteria.district)
@@ -126,6 +139,23 @@ export function filterObjects(
       return false;
     if (min !== null && area !== null && area < min) return false;
     if (max !== null && area !== null && area > max) return false;
+    for (const [kind, limit] of [
+      ["motorway", maxMotorway],
+      ["airport", maxAirport],
+    ] as const) {
+      if (
+        limit !== null &&
+        !object.transportConnections.some(
+          (connection) =>
+            connection.kind === kind &&
+            connection.distanceKm !== null &&
+            Number.isFinite(connection.distanceKm) &&
+            connection.distanceKm >= 0 &&
+            connection.distanceKm <= limit,
+        )
+      )
+        return false;
+    }
     const text = objectSearchText(object);
     return terms.every((term) => text.includes(term));
   });

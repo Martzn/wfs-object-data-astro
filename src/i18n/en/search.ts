@@ -1,4 +1,9 @@
 export default {
+  maxMotorwayKm: "Distance to motorway (maximum)",
+  maxAirportKm: "Distance to airport (maximum)",
+  distanceOption: (value: string) => `≤ ${value} km`,
+  invalidDistance: "Please enter valid maximum distances of 0 km or more.",
+
   municipality: "Municipality",
   allMunicipalities: "All municipalities",
   location: "Location",

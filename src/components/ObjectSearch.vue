@@ -36,6 +36,7 @@ const {
   goToPage,
   submit,
   invalidArea,
+  invalidDistance,
 } = useObjectSearch(true, props.locale, props.type);
 
 function sectionUrl(type: ObjectType) {
@@ -66,6 +67,16 @@ const districts = computed(() => options("district"));
 const municipalities = computed(() => options("municipality"));
 const locations = computed(() => options("location"));
 const owners = computed(() => options("ownership"));
+
+function distanceOptions(current: string) {
+  const values = ["2", "5", "10", "20", "50"];
+  if (current && /^\d+(?:[.,]\d+)?$/.test(current) && !values.includes(current))
+    values.push(current);
+  return values.map((value) => ({
+    value,
+    label: t.value.distanceOption(value),
+  }));
+}
 
 function changeDistrict(value: string) {
   criteria.district = value;
@@ -165,6 +176,20 @@ function pageUrl(number: number) {
             :placeholder="t.allOwnerships"
             :options="owners"
           />
+          <SearchSelect
+            v-model="criteria.maxMotorwayKm"
+            name="maxMotorwayKm"
+            :label="t.maxMotorwayKm"
+            :placeholder="t.maxMotorwayKm"
+            :options="distanceOptions(criteria.maxMotorwayKm)"
+          />
+          <SearchSelect
+            v-model="criteria.maxAirportKm"
+            name="maxAirportKm"
+            :label="t.maxAirportKm"
+            :placeholder="t.maxAirportKm"
+            :options="distanceOptions(criteria.maxAirportKm)"
+          />
         </div>
         <div class="search-actions">
           <button type="submit" class="btn btn-default kwec-filter-submit">
@@ -183,6 +208,7 @@ function pageUrl(number: number) {
       <template v-if="error">{{ error }}</template>
       <template v-else-if="!ready || loading">{{ t.loading }}</template>
       <template v-else-if="invalidArea">{{ t.invalidArea }}</template>
+      <template v-else-if="invalidDistance">{{ t.invalidDistance }}</template>
       <template v-else-if="matches.length">{{
         t.resultSummary(
           matches.length,
@@ -194,7 +220,7 @@ function pageUrl(number: number) {
     </p>
     <button v-if="error" type="button" @click="load">{{ common.retry }}</button>
     <div
-      v-if="ready && !loading && !error && !invalidArea"
+      v-if="ready && !loading && !error && !invalidArea && !invalidDistance"
       class="results-scroll"
       tabindex="0"
       :aria-label="t.results"
@@ -243,7 +269,14 @@ function pageUrl(number: number) {
       </table>
     </div>
     <nav
-      v-if="ready && !loading && !error && !invalidArea && pageCount > 1"
+      v-if="
+        ready &&
+        !loading &&
+        !error &&
+        !invalidArea &&
+        !invalidDistance &&
+        pageCount > 1
+      "
       class="pagination"
       :aria-label="t.resultPages"
     >

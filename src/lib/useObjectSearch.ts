@@ -14,6 +14,7 @@ import {
   filterKeys,
   emptyCriteria,
   validAreaRange,
+  validDistances,
   type SearchObject,
 } from "./search";
 
@@ -121,6 +122,7 @@ export function useObjectSearch(
   });
 
   const invalidArea = computed(() => !validAreaRange(appliedCriteria));
+  const invalidDistance = computed(() => !validDistances(appliedCriteria));
   function submit() {
     Object.assign(appliedCriteria, criteria);
     requestedPage.value = 1;
@@ -151,5 +153,6 @@ export function useObjectSearch(
     goToPage,
     submit,
     invalidArea,
+    invalidDistance,
   };
 }
