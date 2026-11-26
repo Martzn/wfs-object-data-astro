@@ -1,5 +1,123 @@
 # Astro Starter Kit: Minimal
 
+## SOAP-API und Astro
+
+Die Anwendung verwendet ausschließlich die PHP-SOAP-API. CSV-Testdaten,
+alte Objekt-JSONs und das Analyseskript wurden entfernt. Die Menü-JSONs unter
+`src/data/` bleiben davon unabhängig.
+
+### Lokal starten
+
+```sh
+cp api/config.example.php api/config.php
+cp .env.example .env
+# Konfiguration und Zugangsdaten bei Bedarf anpassen.
+ddev start
+npm run dev -- --background
+```
+
+Bestehende lokale Konfigurationsdateien nicht überschreiben. DDEV betreibt PHP
+8.3 mit ext-soap; der Webroot ist `api/public/`. `api/config.php` wird direkt
+von PHP geladen, liegt außerhalb des Webroots und ist gitignored.
+`OBJECT_API_URL` in Astros `.env` zeigt auf den PHP-Endpunkt, lokal z. B.
+`http://objectdata-api.ddev.site/objects.php`. HTTP wird nur lokal verwendet,
+um Zertifikatsprobleme zwischen Node und DDEV zu vermeiden; live HTTPS verwenden.
+Die API muss für `npm run dev` und `npm run build` erreichbar sein.
+Es gibt keinen Ersatzbestand bei API-Fehlern: Seite/Build melden den Fehler.
+
+### Datenfluss
+
+`objects.php?type=areas` bzw. `objects.php?type=properties` ruft die konfigurierte
+SOAP-Suche auf, anschließend für jedes freigegebene Objekt `getAreaById` bzw.
+`getRealEstateById`. Die Antwort enthält `{schemaVersion, type, generatedAt,
+records}`; `records` enthält die verschachtelten öffentlichen SOAP-Details.
+Ein fehlgeschlagener Detailabruf bricht die Aktualisierung ab.
+Interne Bemerkungen, Diagnoseinformationen und Bild-Binärdaten werden entfernt.
+Nicht freigegebene Relationen werden ausgefiltert; anonymisierte Adressen werden
+nicht ausgegeben. Bildmetadaten bleiben enthalten, Bilddateien werden noch nicht
+abgerufen. Freie Listen werden nicht öffentlich ausgegeben.
+
+Die API speichert vollständige Bestände atomar unter `api/var/cache/`
+(außerhalb des Webroots, gitignored). `cache_ttl_seconds` in `config.php`
+bestimmt die Gültigkeit, standardmäßig 300 Sekunden. Änderungen der
+SOAP-Konfiguration erzeugen einen eigenen Cache. Parallele Aufrufe werden
+pro Bestand gesperrt, damit sie die Detailabrufe nicht mehrfach auslösen.
+Nach Ablauf wird beim nächsten Aufruf neu geladen; es gibt keinen stillen
+Rückfall auf abgelaufene Daten. Ein kalter Abruf kann bei vielen Objekten dauern.
+Auf dem Live-Server müssen PHP-/Proxy-Zeitlimits entsprechend ausgelegt sein.
+
+### Ohne SOAP weiterentwickeln
+
+`data_mode` in `api/config.php` wählt ausdrücklich die Datenquelle:
+
+```php
+'data_mode' => 'snapshot', // 'live' für aktuelle SOAP-Abfragen mit Cache
+```
+
+Im Modus `live` wird jeder erfolgreich geladene vollständige Bestand zusätzlich
+atomar als `api/var/snapshots/areas.json` bzw. `properties.json` gespeichert.
+Auch ein noch gültiger Live-Cache kann diese Dateien erstellen. Im Modus
+`snapshot` liest PHP ausschließlich diese Dateien – unabhängig von Alter,
+SOAP-Erreichbarkeit und den aktuellen Filtern/Zugangsdaten. Die Dateien sind
+gitignored und liegen außerhalb des Webroots. `generatedAt` zeigt den Stand an.
+Ein fehlender oder ungültiger Snapshot liefert HTTP 503 mit
+`snapshot_unavailable`; SOAP wird dabei nicht als Ersatz aufgerufen.
+
+Zur ersten Erstellung in `live` beide API-Endpunkte aufrufen, danach auf
+`snapshot` umstellen. Ein DDEV-Neustart ist nicht nötig. Astro hält zusätzlich
+einen Speicher-Cache: im Dev-Modus bis zu 60 Sekunden warten oder den Dev-Server
+neu starten. Ein neuer Build liest den gewählten Modus sofort. Zurück zu `live`
+wechseln, um wieder neue Daten zu beziehen; dabei gilt die normale Cache-Laufzeit.
+
+`src/lib/objects.ts` lädt die PHP-API serverseitig und hält während eines Builds
+je Bereich einen gemeinsamen Bestand; im Dev-Modus gilt der Speicher-Cache
+60 Sekunden. `src/lib/soapObjects.ts` bildet SOAP-Felder auf das aktuelle
+Website-Modell ab. Nicht gelieferte Angaben bleiben leer; IDs basieren auf dem
+numerischen SOAP-Identifier. Frühere CSV-basierte Detail-URLs ändern sich dabei.
+Die API lädt je Bestand den COMMUNITY-Lookup (Level 3) aus SOAP und speichert
+die sächsischen Landkreis-/Stadtnamen unter `lookups.districts` mit. Astro ordnet
+die ersten fünf Stellen des Gemeindeschlüssels darüber zu. Es gibt keine feste
+Namenstabelle; bei unbekannten Schlüsseln bleibt der Landkreis leer. Auch
+Snapshots enthalten den Lookup. Ältere Snapshots ohne Lookup müssen einmal im
+Live-Modus erneuert werden.
+
+Astro erzeugt weiterhin `/areas.json` und `/properties.json` als Suchdaten für
+den Browser sowie statische Detailseiten. Diese Dateien sind Build-Ergebnisse,
+keine gepflegten Quelldaten. Die fertige Website benötigt keinen PHP-Zugriff.
+Die reichhaltigeren SOAP-Details stehen in der PHP-API für spätere Erweiterungen
+bereit. Detailseiten zeigen freigegebene lokale Ansprechpartner mit Organisation,
+Funktion, Anschrift, Telefon, E-Mail und Website sowie weiterhin den allgemeinen
+WFS-Kontakt. Gemeindeprofile aus `characteristics` erscheinen als „Profil der
+Region“, sofern befüllt. Leere Bereiche werden ausgeblendet; externe Websites
+werden nur mit HTTP(S)-Adressen verlinkt. Bilder sind noch nicht eingebaut.
+
+### SOAP-Konfiguration
+
+Die WSDL ist `https://kwisweb1.saxony.de/KWISwebDataAccess/Service?wsdl`.
+Die Beispielkonfiguration verwendet den dokumentierten öffentlichen Lesezugang
+`guest`/`guest` und filtert auf FNP-Kategorie 46 („Potenzialfläche Tourismus“),
+bei Flächen zusätzlich Grundstücke (`TYPE_OF_AREA_ID=2`). Filter sind in
+`arguments` anpassbar. `pageSize=0` lädt alle Treffer; die API prüft die
+Vollständigkeit anhand von `totalRecordCount`. Zugangsdaten werden als
+`userInformation` im SOAP-Body gesendet.
+
+`api/soap-client.php` verschiebt das direkt unter `definitions` stehende Schema
+der KWIS-WSDL in `wsdl:types`, damit ext-soap die Typen erkennt. Dafür wird eine
+temporäre WSDL verwendet und nach der Initialisierung gelöscht.
+`health.php` prüft nur PHP und die SOAP-Erweiterung, nicht den SOAP-Dienst.
+Die API ist derzeit für lokale Entwicklung eingerichtet und hat keinen eigenen
+Zugriffsschutz. DDEV-Konfigurationen werden live nicht benötigt; dort PHP mit
+SOAP und DOM, denselben Webroot und eine eigene `api/config.php` einrichten.
+
+```sh
+curl 'http://objectdata-api.ddev.site/objects.php?type=areas'
+ddev exec php -l api/public/objects.php
+ddev exec php -l api/dataset.php
+ddev describe
+ddev logs
+ddev stop
+```
+
 ```sh
 npm create astro@latest -- --template minimal
 ```
@@ -135,20 +253,6 @@ zurückgesetzt. Detailnavigation, Rücksprung und Sprachwahl erhalten den Bereic
 Die Reiter sind normale Navigationslinks und funktionieren auch ohne JavaScript;
 die eigentliche Suche benötigt JavaScript.
 
-### Aktuelle JSON-Daten
-
-Die Website verwendet die gespeicherten öffentlichen JSON-Dateien
-`data/published/areas.json` (75 Flächen) und `data/published/properties.json`
-(73 Immobilien). `src/lib/objects.ts` lädt diese Daten für Anzahl und Detailseiten;
-die Suche lädt dieselben Datensätze über `/areas.json` bzw. `/properties.json`.
-Die Sprachvarianten verwenden dieselben unveränderten Objektinhalte.
-
-Es gibt derzeit keinen Importer und keine automatische Verarbeitung der CSVs.
-Die internen JSON-Snapshots unter `data/normalized/` sowie die übrigen JSON-Dateien
-bleiben erhalten, werden aber nicht für die öffentlichen Seiten verwendet.
-Die ursprünglichen CSV-Dateien bleiben als Arbeitsunterlagen erhalten.
-`data/objects.json` ist ein ungenutzter Beispieldatenbestand.
-
 Die Suche bietet Freitext (inklusive Gemeinde), Landkreis, Gemeinde,
 Gesamtfläche von/bis, Lage und Eigentumskategorie.
 Die Gemeindeauswahl richtet sich nach dem gewählten Landkreis. Änderungen
@@ -186,7 +290,6 @@ TypeScript, JavaScript, JSON, Markdown und CSS. Die gemeinsamen Regeln stehen in
 
 Build-Ausgaben, Abhängigkeiten, importierte Markenassets, generierte Menüdaten
 und die npm-Lockdatei sind über `.prettierignore` ausgenommen.
-CSV-Dateien werden von Prettier nicht unterstützt.
 
 VS Code empfiehlt die Erweiterung `esbenp.prettier-vscode`. Mit installierter
 Erweiterung wird beim Speichern automatisch die Projektkonfiguration verwendet.

@@ -52,6 +52,9 @@ const populated = rows.filter((row) => row.value !== null && row.value !== "");
       gap: 3px;
     }
   }
+  dd {
+    white-space: pre-line;
+  }
   @media (max-width: 480px) {
     .info-row {
       grid-template-columns: minmax(0, 1fr);

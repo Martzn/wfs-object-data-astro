@@ -1,0 +1,91 @@
+---
+import type { ObjectContact } from "../types/objects";
+import type { Locale } from "../i18n/config";
+import { translate } from "../i18n/messages";
+interface Props {
+  contact: ObjectContact;
+  locale: Locale;
+}
+const { contact, locale } = Astro.props;
+const t = translate(locale).objectDetails;
+const telephone = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
+---
+
+<div class="local-contacts">
+  <h3>{t.addressBox}</h3>
+  {contact.organization && <div class="org">{contact.organization}</div>}
+  {contact.role && <div>{contact.role}</div>}
+  {contact.name && <div class="fn">{contact.name}</div>}
+  {contact.type && <p class="contact-type">{contact.type}</p>}
+  {(contact.street || contact.postalCode || contact.city) && (
+    <address>
+      {contact.street && <div>{contact.street}</div>}
+      <div>{[contact.postalCode, contact.city].filter(Boolean).join(" ")}</div>
+    </address>
+  )}
+  {(contact.phone ||
+    contact.mobile ||
+    contact.fax ||
+    contact.email ||
+    contact.website) && (
+    <>
+      <h3>{t.contact}</h3>
+      {contact.phone && (
+        <div>
+          {t.phone}: <a href={telephone(contact.phone)}>{contact.phone}</a>
+        </div>
+      )}
+      {contact.mobile && (
+        <div>
+          {t.mobile}: <a href={telephone(contact.mobile)}>{contact.mobile}</a>
+        </div>
+      )}
+      {contact.fax && (
+        <div>
+          {t.fax}: {contact.fax}
+        </div>
+      )}
+      {contact.email && (
+        <a
+          class="contact-link icon-envelope-o icon-padding"
+          href={`mailto:${contact.email}`}
+        >
+          {contact.email}
+        </a>
+      )}
+      {contact.website && (
+        <a
+          class="contact-link icon-link icon-padding"
+          href={contact.website}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {new URL(contact.website).hostname}
+        </a>
+      )}
+    </>
+  )}
+</div>
+<style>
+  .contact-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .contact-card h3:first-child {
+    margin-top: 0;
+  }
+  .contact-link {
+    display: block;
+  }
+  a {
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+    margin-top: 10px;
+  }
+  .contact-type {
+    color: #666;
+    margin: 5px 0 10px;
+  }
+</style>

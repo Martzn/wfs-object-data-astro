@@ -1,0 +1,9 @@
+name: objectdata-api
+type: php
+docroot: api/public
+php_version: "8.3"
+webserver_type: nginx-fpm
+timezone: Europe/Berlin
+omit_containers: [db]
+webimage_extra_packages: [php8.3-soap]
+disable_upload_dirs_warning: true

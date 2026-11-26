@@ -1,4 +1,19 @@
 export default {
+  featureCategory: "Kategorie",
+  station: "Bahnhof",
+  federalRoad: "Bundesstraße",
+  motorway: "Autobahn",
+  airport: "Flughafen",
+  contamination: "Altlast",
+  desiredSettlement: "Ansiedlungswünsche",
+
+  regionProfile: "Profil der Region",
+  additionalContact: "Weiterer Ansprechpartner",
+  phone: "Telefon",
+  mobile: "Mobil",
+  fax: "Fax",
+  objectAddress: "Objektanschrift",
+
   mapLocation: "Standort",
   district: "Landkreis",
   municipality: "Gemeinde",

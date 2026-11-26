@@ -1,4 +1,4 @@
-/** Shared model for the current curated JSON datasets. */
+/** Website model mapped from public SOAP detail responses. */
 export interface CommonDetails {
   totalAreaM2: number | null;
   availableAreaM2: number | null;
@@ -8,6 +8,14 @@ export interface CommonDetails {
   status: string | null;
   landUseCategory: string | null;
   landUsePlanningStatus: string | null;
+  contamination: string | null;
+  desiredSettlement: string | null;
+}
+export interface TransportConnection {
+  kind: "station" | "federalRoad" | "motorway" | "airport";
+  name: string | null;
+  distanceKm: number | null;
+  notes: string | null;
 }
 export interface AreaDetails extends CommonDetails {
   purchasePriceMinEur: number | null;
@@ -34,11 +42,32 @@ export interface PropertyDetails extends CommonDetails {
   buildingCondition: string | null;
   areaAssignment: string | null;
 }
+export interface ObjectContact {
+  name: string | null;
+  organization: string | null;
+  role: string | null;
+  type: string | null;
+  street: string | null;
+  postalCode: string | null;
+  city: string | null;
+  phone: string | null;
+  mobile: string | null;
+  fax: string | null;
+  email: string | null;
+  website: string | null;
+}
+export interface RegionProfile {
+  name: string | null;
+  description: string;
+}
 interface ObjectBase {
   id: string;
   sourceId: string | null;
   name: string;
   description: string | null;
+  contacts: ObjectContact[];
+  regionProfiles: RegionProfile[];
+  transportConnections: TransportConnection[];
   address: {
     street: string | null;
     postalCode: string | null;
@@ -54,8 +83,3 @@ export type PublicObject = ObjectBase &
     | { type: "areas"; details: AreaDetails }
     | { type: "properties"; details: PropertyDetails }
   );
-export interface ObjectDataset<T extends PublicObject = PublicObject> {
-  schemaVersion: 1;
-  type: "areas" | "properties";
-  records: T[];
-}

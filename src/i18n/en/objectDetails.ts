@@ -1,4 +1,19 @@
 export default {
+  featureCategory: "Category",
+  station: "Railway station",
+  federalRoad: "Federal road",
+  motorway: "Motorway",
+  airport: "Airport",
+  contamination: "Contamination",
+  desiredSettlement: "Preferred development",
+
+  regionProfile: "Regional Profile",
+  additionalContact: "Additional Contact",
+  phone: "Phone",
+  mobile: "Mobile",
+  fax: "Fax",
+  objectAddress: "Property address",
+
   mapLocation: "Location",
   district: "District",
   municipality: "Municipality",

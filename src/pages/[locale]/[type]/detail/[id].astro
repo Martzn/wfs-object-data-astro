@@ -1,4 +1,5 @@
 ---
+import ObjectContactCard from "../../../../components/ObjectContactCard.astro";
 import ObjectInfoBox from "../../../../components/ObjectInfoBox.astro";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import { getObjects } from "../../../../lib/objects";
@@ -31,20 +32,40 @@ const { object, locale, type } = Astro.props;
 const t = translate(locale).objectDetails;
 const layout = translate(locale).layout;
 const details = object.details;
+// Explicit contact role takes precedence; mapper already orders equal roles by SOAP sortOrder.
+const localContact =
+  object.contacts.find(
+    (contact) => contact.type?.toLowerCase() === "kontakt",
+  ) ?? object.contacts[0];
 const number = (value: number | null) =>
-  value !== null && value > 0 ? value.toLocaleString(locale) : null;
+  value !== null && value >= 0 ? value.toLocaleString(locale) : null;
 const area = (value: number | null) =>
   number(value) ? `${number(value)} m²` : null;
-const money = (value: number | null) =>
-  value !== null && value > 0
-    ? new Intl.NumberFormat(locale, {
-        style: "currency",
-        currency: "EUR",
-        maximumFractionDigits: 2,
-      }).format(value)
-    : null;
+const transportValue = (
+  kind: "station" | "federalRoad" | "motorway" | "airport",
+) => {
+  const values = object.transportConnections
+    .filter((connection) => connection.kind === kind)
+    .map((connection) =>
+      [
+        connection.name,
+        connection.distanceKm !== null
+          ? `${connection.distanceKm.toLocaleString(locale)} km`
+          : null,
+        connection.notes,
+      ]
+        .filter(Boolean)
+        .join(" – "),
+    );
+  return values.length ? values.join("\n") : null;
+};
 const locationRows = [
   { label: t.location, value: details.locationCategory },
+  { label: t.municipality, value: object.municipality },
+  {
+    label: t.featureCategory,
+    value: details.landUseCategory ?? object.category,
+  },
   ...(object.type === "areas"
     ? [{ label: t.cadastralDistrict, value: object.details.cadastralDistrict }]
     : []),
@@ -57,7 +78,6 @@ const featureRows = [
   { label: t.availableArea, value: area(details.availableAreaM2) },
   ...(object.type === "properties"
     ? [
-        { label: t.category, value: object.category },
         {
           label: t.constructionYear,
           value: object.details.constructionYear
@@ -73,55 +93,14 @@ const featureRows = [
         { label: t.usableArea, value: area(object.details.usableAreaM2) },
       ]),
 ];
-const conditionRows = [
-  { label: t.transaction, value: details.transactionType },
-  ...(object.type === "properties"
-    ? [
-        {
-          label: t.purchasePrice,
-          value: money(object.details.purchasePriceEur),
-        },
-        { label: t.rentMin, value: money(object.details.rentPerM2MinEur) },
-        { label: t.rentMax, value: money(object.details.rentPerM2MaxEur) },
-      ]
-    : [
-        {
-          label: t.purchasePriceMin,
-          value: money(object.details.purchasePriceMinEur),
-        },
-        {
-          label: t.purchasePriceMax,
-          value: money(object.details.purchasePriceMaxEur),
-        },
-        {
-          label: t.pricePerM2Min,
-          value: money(object.details.purchasePricePerM2MinEur),
-        },
-        {
-          label: t.pricePerM2Max,
-          value: money(object.details.purchasePricePerM2MaxEur),
-        },
-      ]),
-];
-const planningRows = [
-  { label: t.landUse, value: details.landUseCategory },
-  { label: t.landUseStatus, value: details.landUsePlanningStatus },
-  ...(object.type === "areas"
-    ? [
-        {
-          label: t.developmentPlan,
-          value: object.details.developmentPlanCategory,
-        },
-        {
-          label: t.developmentStatus,
-          value: object.details.developmentPlanStatus,
-        },
-        { label: t.usageType, value: object.details.usageType },
-        { label: t.usageCategory, value: object.details.usageCategory },
-        { label: t.usageNotes, value: object.details.usageNotes },
-      ]
-    : []),
-];
+featureRows.push(
+  { label: t.station, value: transportValue("station") },
+  { label: t.federalRoad, value: transportValue("federalRoad") },
+  { label: t.motorway, value: transportValue("motorway") },
+  { label: t.airport, value: transportValue("airport") },
+  { label: t.contamination, value: details.contamination },
+  { label: t.desiredSettlement, value: details.desiredSettlement },
+);
 const address = [
   object.address.street,
   object.address.postalCode,
@@ -151,22 +130,19 @@ const mapLink = mapQuery
     client:load
   />
   <div class="detail-content box-gray">
-    <div class:list={["detail-overview", { "without-map": !mapUrl }]}>
-      <section class="box address-card">
-        <h3>{t.addressBox}</h3>
-        <address>
-          {object.address.street && <div>{object.address.street}</div>}
-          <div>
-            {[object.address.postalCode, object.address.city]
-              .filter(Boolean)
-              .join(" ")}
-          </div>
-        </address>
-        {object.municipality && <p>{object.municipality}</p>}
-        {object.district && <p>{object.district}</p>}
-      </section>
+    <div
+      class:list={[
+        "detail-overview",
+        { "two-columns": !mapUrl || !localContact },
+      ]}
+    >
+      {localContact && (
+        <section class="box contact-card vcard">
+          <ObjectContactCard contact={localContact} locale={locale} />
+        </section>
+      )}
       <section class="box contact-card">
-        <h3>{t.generalContact}</h3>
+        <h3>{localContact ? t.additionalContact : t.generalContact}</h3>
         <p>{layout.company}</p>
         <address>
           Bertolt-Brecht-Allee 22
@@ -209,7 +185,6 @@ const mapLink = mapQuery
           title={t.featuresBox}
           rows={[...locationRows, ...featureRows]}
         />
-        <ObjectInfoBox title={t.conditionsBox} rows={conditionRows} />
         {object.description && (
           <section class="box description">
             <h3>{t.descriptionBox}</h3>
@@ -241,9 +216,23 @@ const mapLink = mapQuery
         </div>
       </section>
     </div>
-    <div class="detail-information planning-row">
-      <ObjectInfoBox title={t.planningBox} rows={planningRows} />
-    </div>
+    {object.regionProfiles.length > 0 && (
+      <div class="detail-information region-profile-row">
+        <section class="box region-profile">
+          <h3>{t.regionProfile}</h3>
+          {object.regionProfiles.map((profile) => (
+            <div>
+              {object.regionProfiles.length > 1 && profile.name && (
+                <h4>{profile.name}</h4>
+              )}
+              {profile.description.split(/\n\s*\n/).map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          ))}
+        </section>
+      </div>
+    )}
   </div>
 </SiteLayout>
 
@@ -258,10 +247,10 @@ const mapLink = mapQuery
     margin-bottom: 30px;
     align-items: stretch;
   }
-  .detail-overview.without-map {
+  .detail-overview.two-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .detail-overview > section {
+  .detail-overview > * {
     min-width: 0;
   }
   .detail-overview h3:first-child {
@@ -269,9 +258,6 @@ const mapLink = mapQuery
   }
   address {
     font-style: normal;
-  }
-  .address-card p {
-    margin-bottom: 10px;
   }
   .contact-card a {
     overflow-wrap: anywhere;
@@ -282,8 +268,25 @@ const mapLink = mapQuery
     gap: 30px;
     align-items: start;
   }
-  .planning-row {
+  .local-contacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    align-content: start;
+  }
+  .region-profile-row {
     margin-top: 30px;
+  }
+  .region-profile {
+    min-width: 0;
+    padding: 30px;
+  }
+  .region-profile h3 {
+    margin-top: 0;
+  }
+  .region-profile p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
   }
   .main-information {
     display: grid;
@@ -318,13 +321,13 @@ const mapLink = mapQuery
     .detail-overview {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .map {
+    .detail-overview:has(.local-contacts) .map {
       grid-column: 1 / -1;
     }
   }
   @media (max-width: 767px) {
     .detail-overview,
-    .detail-overview.without-map,
+    .detail-overview.two-columns,
     .detail-information {
       grid-template-columns: minmax(0, 1fr);
     }
