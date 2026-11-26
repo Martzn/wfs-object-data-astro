@@ -11,7 +11,12 @@ import {
   type ObjectType,
 } from "../lib/objectTypes";
 import { translate } from "../i18n/messages";
-import { objectSearchUrl, PAGE_SIZE, searchParams } from "../lib/search";
+import {
+  objectSearchUrl,
+  PAGE_SIZE,
+  searchParams,
+  type SortKey,
+} from "../lib/search";
 import { useObjectSearch } from "../lib/useObjectSearch";
 
 const props = withDefaults(
@@ -29,6 +34,8 @@ const {
 
 const {
   criteria,
+  sorting,
+  changeSort,
   objects,
   loading,
   error,
@@ -45,6 +52,20 @@ const {
   invalidArea,
   invalidDistance,
 } = useObjectSearch(true, props.locale, props.type);
+
+const columns = computed(() => [
+  { key: "name" as const, label: t.value.name },
+  { key: "city" as const, label: t.value.city },
+  { key: "district" as const, label: t.value.district },
+  { key: "totalArea" as const, label: t.value.totalArea },
+]);
+function sortLabel(key: SortKey, label: string) {
+  return sorting.key !== key
+    ? t.value.sortAscending(label)
+    : sorting.direction === "asc"
+      ? t.value.sortDescending(label)
+      : t.value.clearSort(label);
+}
 
 function sectionUrl(type: ObjectType) {
   const filters = searchParams(params.value);
@@ -263,10 +284,34 @@ function pageUrl(number: number) {
       <table class="resultTable" :aria-label="t.results">
         <thead>
           <tr>
-            <th>{{ t.name }}</th>
-            <th>{{ t.city }}</th>
-            <th>{{ t.district }}</th>
-            <th>{{ t.totalArea }}</th>
+            <th
+              v-for="column in columns"
+              :key="column.key"
+              scope="col"
+              :aria-sort="
+                sorting.key === column.key
+                  ? sorting.direction === 'asc'
+                    ? 'ascending'
+                    : 'descending'
+                  : 'none'
+              "
+            >
+              <button
+                type="button"
+                class="sort-heading"
+                :aria-label="sortLabel(column.key, column.label)"
+                @click="changeSort(column.key)"
+              >
+                {{ column.label }}
+                <span
+                  class="sort-icon"
+                  :class="
+                    sorting.key === column.key ? sorting.direction : 'unsorted'
+                  "
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -281,10 +326,8 @@ function pageUrl(number: number) {
                 {{ object.name }}&nbsp;
               </a>
             </td>
-            <td>{{ object.district }}</td>
-            <td>
-              {{ object.address.city || "–" }}
-            </td>
+            <td>{{ object.address.city || "–" }}</td>
+            <td>{{ object.district || "–" }}</td>
             <td>
               {{
                 object.details.totalAreaM2 === null
@@ -436,6 +479,31 @@ label {
     gap: 20px;
   }
 }
+.sort-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sort-icon::before {
+  font-family: "icomoon";
+  content: "\e935";
+}
+.sort-icon.unsorted {
+  opacity: 0.5;
+}
+.sort-icon.asc::before {
+  content: "\e93f";
+}
+.sort-icon.desc::before {
+  content: "\e940";
+}
 .resultTable {
   width: 100%;
   border: none;
@@ -456,7 +524,7 @@ label {
 
   th {
     text-align: left;
-    padding: var(--space-default);
+    padding: 16px var(--space-default);
     background: var(--primary-color);
     color: #fff;
     font-weight: 400;

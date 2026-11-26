@@ -271,6 +271,12 @@ Entfernungsgrenzen sind inklusive; bei mehreren Anschlüssen genügt ein
 passender Anschluss innerhalb der Grenze. Fehlende Entfernungen erfüllen
 einen gesetzten Filter nicht. Beide Entfernungsfilter werden mit UND verknüpft.
 
+Die Ergebnisüberschriften sortieren Name, Gemeinde/Ort, Landkreis und Gesamtfläche.
+Klickfolge: aufsteigend, absteigend, unsortiert. Sortiert wird vor der
+Seiteneinteilung; fehlende Werte stehen in beiden Richtungen am Ende.
+`sort` und `order` erhalten die Reihenfolge in Detailnavigation und Rücksprung.
+Ein Sortierwechsel beginnt auf Seite 1; „Zurücksetzen“ hebt die Sortierung auf.
+
 Selects verwenden das Erscheinungsbild der Original-Selectric-Felder mit
 nativen, per Tastatur bedienbaren Auswahllisten; zusätzliches jQuery ist nicht
 erforderlich. Buttons verwenden die vorhandenen Original-CSS-Klassen. Bei Flächen wird keine Kategorieauswahl angezeigt, weil alle aktuellen

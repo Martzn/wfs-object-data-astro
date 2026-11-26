@@ -15,6 +15,10 @@ import {
   emptyCriteria,
   validAreaRange,
   validDistances,
+  readSort,
+  sortObjects,
+  type SortState,
+  type SortKey,
   type SearchObject,
 } from "./search";
 
@@ -28,6 +32,7 @@ export function useObjectSearch(
 ) {
   const criteria = reactive(emptyCriteria());
   const appliedCriteria = reactive(emptyCriteria());
+  const sorting = reactive<SortState>({ key: null, direction: "asc" });
   const objects = ref<SearchObject[]>([]);
   const loading = ref(false);
   const error = ref("");
@@ -39,7 +44,9 @@ export function useObjectSearch(
   const active = computed(
     () => searchParams(new URLSearchParams(appliedCriteria)).size > 0,
   );
-  const matches = computed(() => filterObjects(objects.value, appliedCriteria));
+  const matches = computed(() =>
+    sortObjects(filterObjects(objects.value, appliedCriteria), sorting, locale),
+  );
   const pageCount = computed(() =>
     Math.max(1, Math.ceil(matches.value.length / PAGE_SIZE)),
   );
@@ -53,6 +60,10 @@ export function useObjectSearch(
   );
   const params = computed(() => {
     const result = searchParams(new URLSearchParams(appliedCriteria));
+    if (sorting.key) {
+      result.set("sort", sorting.key);
+      result.set("order", sorting.direction);
+    }
     if (page.value > 1) result.set("page", String(page.value));
     return result;
   });
@@ -68,6 +79,7 @@ export function useObjectSearch(
       criteria[key] = url.searchParams.get(key) ?? "";
     }
     Object.assign(appliedCriteria, criteria);
+    Object.assign(sorting, readSort(url.searchParams));
     requestedPage.value = parsePage(url.searchParams.get("page"));
     restoring = false;
   }
@@ -101,7 +113,7 @@ export function useObjectSearch(
   watch(params, () => {
     if (!syncUrl || !ready.value) return;
     const url = new URL(location.href);
-    for (const key of [...filterKeys, "page"]) {
+    for (const key of [...filterKeys, "page", "sort", "order"]) {
       const value = params.value.get(key);
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
@@ -130,13 +142,22 @@ export function useObjectSearch(
   function reset() {
     Object.assign(criteria, emptyCriteria());
     Object.assign(appliedCriteria, criteria);
+    Object.assign(sorting, { key: null, direction: "asc" });
     requestedPage.value = 1;
   }
   function goToPage(value: number) {
     requestedPage.value = Math.max(1, Math.min(value, pageCount.value));
   }
+  function changeSort(key: SortKey) {
+    if (sorting.key !== key) Object.assign(sorting, { key, direction: "asc" });
+    else if (sorting.direction === "asc") sorting.direction = "desc";
+    else Object.assign(sorting, { key: null, direction: "asc" });
+    requestedPage.value = 1;
+  }
   return {
     criteria,
+    sorting,
+    changeSort,
     objects,
     loading,
     error,

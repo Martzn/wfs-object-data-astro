@@ -4,6 +4,54 @@ import { objectPath } from "../i18n/paths";
 
 import type { PublicObject } from "../types/objects";
 export type SearchObject = PublicObject;
+export const sortKeys = ["name", "city", "district", "totalArea"] as const;
+export type SortKey = (typeof sortKeys)[number];
+export interface SortState {
+  key: SortKey | null;
+  direction: "asc" | "desc";
+}
+export function readSort(params: URLSearchParams): SortState {
+  const value = params.get("sort");
+  return {
+    key: sortKeys.includes(value as SortKey) ? (value as SortKey) : null,
+    direction: params.get("order") === "desc" ? "desc" : "asc",
+  };
+}
+
+export function sortObjects(
+  objects: SearchObject[],
+  sorting: SortState,
+  locale: Locale,
+): SearchObject[] {
+  const key = sorting.key;
+  if (!key) return objects;
+  const collator = new Intl.Collator(locale, {
+    sensitivity: "base",
+    numeric: true,
+  });
+  const value = (object: SearchObject) =>
+    key === "totalArea"
+      ? object.details.totalAreaM2
+      : key === "city"
+        ? object.address.city
+        : object[key];
+  return [...objects].sort((a, b) => {
+    const first = value(a),
+      second = value(b);
+    const missing = (item: unknown) =>
+      item === null ||
+      item === undefined ||
+      item === "" ||
+      (typeof item === "number" && !Number.isFinite(item));
+    if (missing(first) || missing(second))
+      return Number(missing(first)) - Number(missing(second));
+    const comparison =
+      typeof first === "number" && typeof second === "number"
+        ? first - second
+        : collator.compare(String(first), String(second));
+    return sorting.direction === "asc" ? comparison : -comparison;
+  });
+}
 
 export const filterKeys = [
   "q",
@@ -37,6 +85,11 @@ export function searchParams(params: URLSearchParams): URLSearchParams {
   for (const key of filterKeys) {
     const value = params.get(key);
     if (value?.trim()) result.set(key, value);
+  }
+  const sorting = readSort(params);
+  if (sorting.key) {
+    result.set("sort", sorting.key);
+    result.set("order", sorting.direction);
   }
   return result;
 }

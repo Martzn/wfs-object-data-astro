@@ -1,4 +1,8 @@
 export default {
+  sortAscending: (label: string) => `${label}: sort ascending`,
+  sortDescending: (label: string) => `${label}: sort descending`,
+  clearSort: (label: string) => `${label}: clear sorting`,
+
   maxMotorwayKm: "Distance to motorway (maximum)",
   maxAirportKm: "Distance to airport (maximum)",
   distanceOption: (value: string) => `≤ ${value} km`,
