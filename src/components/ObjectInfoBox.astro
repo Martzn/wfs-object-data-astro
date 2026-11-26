@@ -1,23 +1,38 @@
 ---
 interface Props {
   title: string;
-  rows: { label: string; value: string | null }[];
+  rows: { group: string; label: string; value: string | null | undefined }[];
+  groups: Record<string, string>;
 }
-const { title, rows } = Astro.props;
-const populated = rows.filter((row) => row.value !== null && row.value !== "");
+const { title, rows, groups } = Astro.props;
+const populated = rows.filter(
+  (row) => typeof row.value === "string" && row.value.trim() !== "",
+);
+const populatedGroups = Object.entries(groups)
+  .map(([key, heading]) => ({
+    key,
+    heading,
+    rows: populated.filter((row) => row.group === key),
+  }))
+  .filter((group) => group.rows.length > 0);
 ---
 
-{populated.length > 0 && (
+{populatedGroups.length > 0 && (
   <section class="box info-box">
     <h3>{title}</h3>
-    <dl>
-      {populated.map((row) => (
-        <div class="info-row">
-          <dt>{row.label}</dt>
-          <dd>{row.value}</dd>
-        </div>
-      ))}
-    </dl>
+    {populatedGroups.map((group) => (
+      <div class="info-group" data-group={group.key}>
+        <h4 class="sr-only">{group.heading}</h4>
+        <dl>
+          {group.rows.map((row) => (
+            <div class="info-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
   </section>
 )}
 <style>
@@ -32,11 +47,18 @@ const populated = rows.filter((row) => row.value !== null && row.value !== "");
   dl {
     margin-bottom: 0;
   }
+  .info-group + .info-group {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .info-group h4 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
   .info-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     gap: 15px;
-    padding: 2px 0;
   }
   .info-row:last-child {
     padding-bottom: 0;

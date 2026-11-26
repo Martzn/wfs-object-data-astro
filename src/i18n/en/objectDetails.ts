@@ -1,4 +1,8 @@
 export default {
+  spaceGroup: "Areas and Buildings",
+  transportGroup: "Transport Links",
+  usageGroup: "Use",
+
   featureCategory: "Category",
   station: "Railway station",
   federalRoad: "Federal road",

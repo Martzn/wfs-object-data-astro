@@ -59,48 +59,98 @@ const transportValue = (
     );
   return values.length ? values.join("\n") : null;
 };
-const locationRows = [
-  { label: t.location, value: details.locationCategory },
-  { label: t.municipality, value: object.municipality },
+const featureRows = [
   {
+    group: "location",
+    label: t.location,
+    value: details.locationCategory,
+  },
+  { group: "location", label: t.municipality, value: object.municipality },
+  {
+    group: "location",
     label: t.featureCategory,
     value: details.landUseCategory ?? object.category,
   },
   ...(object.type === "areas"
-    ? [{ label: t.cadastralDistrict, value: object.details.cadastralDistrict }]
+    ? [
+        {
+          group: "location",
+          label: t.cadastralDistrict,
+          value: object.details.cadastralDistrict,
+        },
+      ]
     : []),
-];
-const featureRows = [
-  { label: t.ownership, value: details.ownershipCategory },
-  { label: t.status, value: details.status },
-  { label: t.reference, value: object.sourceId },
-  { label: t.totalArea, value: area(details.totalAreaM2) },
-  { label: t.availableArea, value: area(details.availableAreaM2) },
+
+  { group: "usage", label: t.ownership, value: details.ownershipCategory },
+  { group: "usage", label: t.status, value: details.status },
+  { group: "location", label: t.reference, value: object.sourceId },
+  {
+    group: "space",
+    label: t.totalArea,
+    value: area(details.totalAreaM2),
+  },
+  {
+    group: "space",
+    label: t.availableArea,
+    value: area(details.availableAreaM2),
+  },
   ...(object.type === "properties"
     ? [
         {
+          group: "space",
           label: t.constructionYear,
           value: object.details.constructionYear
             ? String(object.details.constructionYear)
             : null,
         },
-        { label: t.condition, value: object.details.buildingCondition },
+        {
+          group: "space",
+          label: t.condition,
+          value: object.details.buildingCondition,
+        },
       ]
     : [
-        { label: t.smallestArea, value: area(object.details.smallestAreaM2) },
-        { label: t.largestArea, value: area(object.details.largestAreaM2) },
-        { label: t.netArea, value: area(object.details.netBuildingAreaM2) },
-        { label: t.usableArea, value: area(object.details.usableAreaM2) },
+        {
+          group: "space",
+          label: t.smallestArea,
+          value: area(object.details.smallestAreaM2),
+        },
+        {
+          group: "space",
+          label: t.largestArea,
+          value: area(object.details.largestAreaM2),
+        },
+        {
+          group: "space",
+          label: t.netArea,
+          value: area(object.details.netBuildingAreaM2),
+        },
+        {
+          group: "space",
+          label: t.usableArea,
+          value: area(object.details.usableAreaM2),
+        },
       ]),
+
+  { group: "transport", label: t.station, value: transportValue("station") },
+  {
+    group: "transport",
+    label: t.federalRoad,
+    value: transportValue("federalRoad"),
+  },
+  { group: "transport", label: t.motorway, value: transportValue("motorway") },
+  { group: "transport", label: t.airport, value: transportValue("airport") },
+  {
+    group: "usage",
+    label: t.contamination,
+    value: details.contamination,
+  },
+  {
+    group: "usage",
+    label: t.desiredSettlement,
+    value: details.desiredSettlement,
+  },
 ];
-featureRows.push(
-  { label: t.station, value: transportValue("station") },
-  { label: t.federalRoad, value: transportValue("federalRoad") },
-  { label: t.motorway, value: transportValue("motorway") },
-  { label: t.airport, value: transportValue("airport") },
-  { label: t.contamination, value: details.contamination },
-  { label: t.desiredSettlement, value: details.desiredSettlement },
-);
 const address = [
   object.address.street,
   object.address.postalCode,
@@ -130,17 +180,18 @@ const mapLink = mapQuery
     client:load
   />
   <div class="detail-content box-gray">
-    <div
-      class:list={[
-        "detail-overview",
-        { "two-columns": !mapUrl || !localContact },
-      ]}
-    >
-      {localContact && (
+    <div class="detail-overview">
+      {localContact ? (
         <section class="box contact-card vcard">
           <ObjectContactCard contact={localContact} locale={locale} />
         </section>
+      ) : (
+        <section class="box contact-card vcard">
+          <h3>{t.addressBox}</h3>
+          <p class="text-gray">Es wurden keine Daten hinterlegt</p>
+        </section>
       )}
+
       <section class="box contact-card">
         <h3>{localContact ? t.additionalContact : t.generalContact}</h3>
         <p>{layout.company}</p>
@@ -155,7 +206,7 @@ const mapLink = mapQuery
         </div>
         <a
           href="mailto:info@wfs.saxony.de"
-          class="icon-envelope-o icon-padding"
+          class="icon-envelope-o icon-padding kwec-link-icon"
         >
           info@wfs.saxony.de
         </a>
@@ -183,7 +234,13 @@ const mapLink = mapQuery
       <div class="main-information">
         <ObjectInfoBox
           title={t.featuresBox}
-          rows={[...locationRows, ...featureRows]}
+          rows={featureRows}
+          groups={{
+            location: t.locationBox,
+            space: t.spaceGroup,
+            transport: t.transportGroup,
+            usage: t.usageGroup,
+          }}
         />
         {object.description && (
           <section class="box description">
@@ -247,9 +304,6 @@ const mapLink = mapQuery
     margin-bottom: 30px;
     align-items: stretch;
   }
-  .detail-overview.two-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .detail-overview > * {
     min-width: 0;
   }
@@ -264,9 +318,12 @@ const mapLink = mapQuery
   }
   .detail-information {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
     align-items: start;
+  }
+  .detail-information > :first-child {
+    grid-column: span 2;
   }
   .local-contacts {
     display: grid;
@@ -317,19 +374,12 @@ const mapLink = mapQuery
     display: block;
     border: 0;
   }
-  @media (max-width: 991px) {
-    .detail-overview {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .detail-overview:has(.local-contacts) .map {
-      grid-column: 1 / -1;
-    }
-  }
   @media (max-width: 767px) {
-    .detail-overview,
-    .detail-overview.two-columns,
     .detail-information {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .detail-information > :first-child {
+      grid-column: auto;
     }
     .related-links {
       min-height: 0;

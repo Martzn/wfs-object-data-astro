@@ -1,4 +1,8 @@
 export default {
+  spaceGroup: "Flächen und Gebäude",
+  transportGroup: "Verkehrsanbindung",
+  usageGroup: "Nutzung",
+
   featureCategory: "Kategorie",
   station: "Bahnhof",
   federalRoad: "Bundesstraße",

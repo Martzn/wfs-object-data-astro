@@ -47,7 +47,7 @@ const telephone = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
       )}
       {contact.email && (
         <a
-          class="contact-link icon-envelope-o icon-padding"
+          class="contact-link icon-envelope-o icon-padding kwec-link-icon"
           href={`mailto:${contact.email}`}
         >
           {contact.email}
@@ -55,7 +55,7 @@ const telephone = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
       )}
       {contact.website && (
         <a
-          class="contact-link icon-link icon-padding"
+          class="contact-link website-link icon-monitor icon-padding kwec-link-icon"
           href={contact.website}
           target="_blank"
           rel="noopener noreferrer"
@@ -76,6 +76,9 @@ const telephone = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
   }
   .contact-link {
     display: block;
+  }
+  .website-link {
+    color: inherit;
   }
   a {
     overflow-wrap: anywhere;
