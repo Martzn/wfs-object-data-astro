@@ -277,6 +277,18 @@ erforderlich. Buttons verwenden die vorhandenen Original-CSS-Klassen. Bei Fläch
 Einträge dieselbe Kategorie besitzen. Die Trefferliste zeigt die Gesamtfläche.
 Fehlende Werte bleiben leer bzw. werden mit einem Gedankenstrich dargestellt.
 Detailseiten zeigen vorhandene Objektangaben in getrennten Boxenreihen.
+Google Maps wird erst nach ausdrücklicher Aktivierung geladen. Die Suche bietet
+„Karten aktivieren“ als Freigabe für die Detailseiten; die Ergebnisliste enthält
+keine Karten.
+Auf Detailseiten ersetzt ein anklickbarer Platzhalter zunächst den Iframe.
+Die Freigabe wird in `sessionStorage` für den aktuellen Browser-Tab gespeichert
+und zwischen Suche und Detailseiten geteilt. Ohne verfügbaren Browser-Speicher
+gilt sie nur für die aktuelle Seite. Über den Schalter in der Suche bzw.
+„Karten deaktivieren“ auf der Detailseite lassen sich die Iframes wieder entfernen.
+Auch bei gespeicherter Freigabe enthalten die statisch erzeugten HTML-Dateien
+keine Maps-Iframes; diese entstehen erst nach der browserseitigen Prüfung.
+Ohne JavaScript bleiben Karten deaktiviert.
+
 Karten nutzen Koordinaten, sofern vorhanden, ansonsten Straße, PLZ und Ort.
 Ohne Straße wird nur der Ort dargestellt und entsprechend gekennzeichnet.
 Die Google-Maps-Einbettung sucht die Adresse beim Kartendienst; daraus werden

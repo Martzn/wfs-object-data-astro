@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
+import { useMapConsent } from "../lib/useMapConsent";
 import SearchSelect from "./SearchSelect.vue";
 import { defaultLocale, type Locale } from "../i18n/config";
 import { searchPath } from "../i18n/paths";
@@ -19,6 +20,12 @@ const props = withDefaults(
 );
 const t = computed(() => translate(props.locale).search);
 const common = computed(() => translate(props.locale).common);
+const mapToggleId = `map-toggle-${useId()}`;
+const {
+  enabled: mapsEnabled,
+  ready: mapConsentReady,
+  setEnabled: setMapsEnabled,
+} = useMapConsent();
 
 const {
   criteria,
@@ -204,6 +211,34 @@ function pageUrl(number: number) {
         </div>
       </fieldset>
     </form>
+    <div class="box box-white map-activation">
+      <div class="kwec-filter-toggle clearfix">
+        <input
+          :id="mapToggleId"
+          class="tgl tgl-light"
+          type="checkbox"
+          :aria-label="common.activateMaps"
+          :checked="mapsEnabled"
+          :disabled="!mapConsentReady"
+          @change="setMapsEnabled(($event.target as HTMLInputElement).checked)"
+        />
+        <label class="tgl-btn" :for="mapToggleId" :title="common.toggleMaps"
+          ><span class="sr-only">{{ common.activateMaps }}</span></label
+        >
+        <div class="kwec-filter-toggle-label">
+          <strong>{{ common.activateMaps }}</strong>
+        </div>
+        <small class="text-gray"
+          >{{ common.mapSwitchLabel }}
+          <a
+            :href="common.mapPrivacyUrl"
+            class="primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ common.mapPrivacy }}</a>.</small
+        >
+      </div>
+    </div>
     <p role="status" aria-live="polite">
       <template v-if="error">{{ error }}</template>
       <template v-else-if="!ready || loading">{{ t.loading }}</template>
@@ -355,6 +390,20 @@ fieldset {
   margin: 0;
   border: 0;
   min-width: 0;
+}
+.map-activation {
+  margin: 20px 0;
+}
+.map-activation .tgl {
+  display: block;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.map-activation .tgl:focus-visible + .tgl-btn {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
 }
 .fields {
   display: grid;
