@@ -241,8 +241,10 @@ function pageUrl(number: number) {
                 :href="
                   objectSearchUrl(object.id, params, props.locale, props.type)
                 "
-                >{{ object.name }}</a
+                class="kwec-icon-link kwec-list-element-detail"
               >
+                {{ object.name }}&nbsp;
+              </a>
             </td>
             <td>
               {{
@@ -430,6 +432,7 @@ label {
   }
   a:hover {
     color: var(--primary-color);
+    text-decoration: none;
   }
   a:focus-visible {
     outline: 3px solid var(--primary-color);
