@@ -201,12 +201,13 @@ Die statischen Routen unter `src/pages/[locale]/` werden für die aktivierten
 Sprachen erzeugt. `/areas.json` und `/properties.json` liefern die beiden sprachunabhängigen
 Suchdatenbestände. Detail-URLs werden mit Sprache und Bereich erzeugt.
 
-`/` leitet über Astros i18n-Konfiguration (`redirectToDefaultLocale: true`)
-auf `/de/` weiter; `/de/` und `/en/` leiten zur jeweiligen Flächensuche
-(`areas`) weiter. Alte
-Objektrouten ohne Sprachpräfix existieren nicht. Im statischen Build erzeugt
-Astro für die Startseite eine HTML-Weiterleitung; HTTP-Weiterleitungen können
-später beim Hosting ergänzt werden.
+`/` leitet direkt auf die Standardsuche `/de/areas/` weiter; `/de/` und `/en/`
+leiten zur jeweiligen Flächensuche (`areas`) weiter. Die Einstiegsseiten verwenden
+`Astro.redirect(..., 301)`, sodass der statische Build HTML-Weiterleitungen mit
+0 Sekunden Wartezeit erzeugt. Die automatische i18n-Weiterleitung ist deaktiviert,
+um einen zusätzlichen Zwischenschritt zu vermeiden. HTTP-Weiterleitungen können
+später beim Hosting ergänzt werden. Alte Objektrouten ohne Sprachpräfix existieren
+nicht.
 
 Deutsch und Englisch sind aktiviert. Die Sprachwahl behält die aktuelle Seite
 bei und übernimmt mit JavaScript auch Suchparameter und URL-Fragmente. Auf

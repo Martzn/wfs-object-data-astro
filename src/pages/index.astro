@@ -1,4 +1,5 @@
 ---
-// Required entry route for Astro's automatic redirect to the default locale.
-// The i18n middleware handles the redirect before this page is rendered.
+import { searchPath } from "../i18n/paths";
+// Permanent redirects are rendered by Astro with a zero-second refresh.
+return Astro.redirect(searchPath(), 301);
 ---

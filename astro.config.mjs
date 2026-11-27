@@ -9,6 +9,6 @@ export default defineConfig({
   i18n: {
     defaultLocale,
     locales: [...locales],
-    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: true },
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
 });

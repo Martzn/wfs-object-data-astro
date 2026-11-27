@@ -5,5 +5,5 @@ export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props;
-return Astro.redirect(searchPath(locale));
+return Astro.redirect(searchPath(locale), 301);
 ---
