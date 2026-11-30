@@ -60,6 +60,16 @@ export interface RegionProfile {
   name: string | null;
   description: string;
 }
+export interface ObjectFile {
+  key: string;
+  sha256: string;
+  kind: "image" | "document";
+  mimeType: string;
+  size: number;
+  name: string;
+  description: string | null;
+  url: string;
+}
 interface ObjectBase {
   id: string;
   sourceId: string | null;
@@ -67,6 +77,7 @@ interface ObjectBase {
   description: string | null;
   contacts: ObjectContact[];
   regionProfiles: RegionProfile[];
+  files: ObjectFile[];
   transportConnections: TransportConnection[];
   address: {
     street: string | null;

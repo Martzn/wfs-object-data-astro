@@ -185,3 +185,27 @@ test("retains multiple published transport links, zero distances and valid conta
   assert.equal(building.details.contamination, null);
   assert.equal(building.details.desiredSettlement, null);
 });
+
+test("exposes local asset URLs and rejects unsafe file metadata", async () => {
+  const { mapSoapFile } = await import("../src/lib/soapObjects.ts");
+  const hash = "a".repeat(64);
+  const asset = {
+    key: `${hash}.jpg`,
+    sha256: hash,
+    size: 100,
+    mimeType: "image/jpeg",
+    kind: "image",
+    name: "photo.jpg",
+    url: "https://untrusted.invalid/file",
+  };
+  assert.equal(mapSoapFile(asset).url, `/object-files/${hash}.jpg`);
+  for (const invalid of [
+    { ...asset, key: "../file.jpg" },
+    { ...asset, mimeType: "text/html" },
+    { ...asset, sha256: "b".repeat(64) },
+    { ...asset, size: 0 },
+    { ...asset, kind: "document" },
+  ]) {
+    assert.throws(() => mapSoapFile(invalid));
+  }
+});

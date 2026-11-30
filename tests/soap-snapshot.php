@@ -11,7 +11,7 @@ try {
         throw new RuntimeException('Missing snapshot was accepted.');
     } catch (SnapshotUnavailable) {}
 
-    $dataset = ['schemaVersion' => 1, 'type' => 'areas', 'generatedAt' => '2020-01-01T00:00:00Z',
+    $dataset = ['schemaVersion' => 1, 'filesVersion' => 1, 'type' => 'areas', 'generatedAt' => '2020-01-01T00:00:00Z',
         'lookups' => (object) ['districts' => (object) ['14626' => 'Görlitz']],
         'records' => [(object) ['identifier' => 1, 'metadata' => new stdClass()]]];
     saveDatasetSnapshot($path, $dataset);

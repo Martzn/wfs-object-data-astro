@@ -34,8 +34,8 @@ records}`; `records` enthält die verschachtelten öffentlichen SOAP-Details.
 Ein fehlgeschlagener Detailabruf bricht die Aktualisierung ab.
 Interne Bemerkungen, Diagnoseinformationen und Bild-Binärdaten werden entfernt.
 Nicht freigegebene Relationen werden ausgefiltert; anonymisierte Adressen werden
-nicht ausgegeben. Bildmetadaten bleiben enthalten, Bilddateien werden noch nicht
-abgerufen. Freie Listen werden nicht öffentlich ausgegeben.
+nicht ausgegeben. Freigegebene Bilddateien und Flächen-PDFs werden separat
+abgerufen; Binärdaten stehen nicht im Objekt-JSON. Freie Listen werden nicht öffentlich ausgegeben.
 
 Die API speichert vollständige Bestände atomar unter `api/var/cache/`
 (außerhalb des Webroots, gitignored). `cache_ttl_seconds` in `config.php`
@@ -89,7 +89,49 @@ bereit. Detailseiten zeigen freigegebene lokale Ansprechpartner mit Organisation
 Funktion, Anschrift, Telefon, E-Mail und Website sowie weiterhin den allgemeinen
 WFS-Kontakt. Gemeindeprofile aus `characteristics` erscheinen als „Profil der
 Region“, sofern befüllt. Leere Bereiche werden ausgeblendet; externe Websites
-werden nur mit HTTP(S)-Adressen verlinkt. Bilder sind noch nicht eingebaut.
+werden nur mit HTTP(S)-Adressen verlinkt. Freigegebene Bilder und Pläne
+erscheinen in einer Galerie; vorhandene PDFs als Downloads.
+
+### Bilder, Pläne und PDFs
+
+Beim Aktualisieren eines Bestands lädt PHP für freigegebene Bildreferenzen
+`getAreaPicture` bzw. `getRealEstatePicture`. Bevorzugt wird `big`, ansonsten
+`content`, zuletzt `thumb`. Für Flächen werden außerdem `getAreaNotesPDFs` und
+für freigegebene Einträge `getAreaNotePDF` verwendet. Für Immobilien enthält die
+WSDL keine entsprechende PDF-Methode. Die aktuellen vier Flächen liefern keine
+PDF-Verknüpfungen; der PDF-Ablauf ist mit Testantworten geprüft.
+
+Die Dateien liegen unter `api/var/files/`, außerhalb des Webroots und gitignored.
+Das JSON enthält pro Objekt `files` mit Name, Beschreibung, Größe, MIME-Typ,
+SHA-256, Dateischlüssel und relativer Download-URL. Bilder/PDFs werden nicht in
+JSON eingebettet. Externe Dateipfade aus SOAP werden nicht automatisch abgerufen.
+Die API akzeptiert JPEG, PNG, GIF, WebP und PDF, prüft Dateityp und Größe
+(standardmäßig maximal 20 MiB) und veröffentlicht den neuen Bestand erst nach
+allen erfolgreichen Abrufen. Die maximale Astro-Downloadgröße ist ebenfalls
+20 MiB pro Datei. Ein unvollständiger Download bricht den Build ab.
+
+`api/public/file.php?type=areas&object=…&key=…` liefert eine Datei nur aus,
+wenn sie zum aktuell freigegebenen Bestand des Objekts gehört. Freie Pfadangaben
+oder beliebige fremde Datei-URLs werden nicht akzeptiert. Die Integrität wird
+über SHA-256 geprüft. Snapshots enthalten die Dateimetadaten; die zugehörigen
+Dateien müssen im Ordner `api/var/files/` vorhanden bleiben. Ältere Snapshots
+müssen einmal im Live-Modus aktualisiert werden. Ein fehlendes oder beschädigtes
+Snapshot-Asset führt zu einem Fehler und nicht zu einem SOAP-Fallback.
+
+Astro lädt Dateien beim Build über die API und erzeugt mit der statischen Route
+`src/pages/object-files/[file].ts` eigene Dateien unter `dist/object-files/`.
+Die Galerie und Downloadlinks zeigen ausschließlich auf diese lokalen Routen.
+Damit benötigt die fertige Website auch für Bilder/PDFs keine PHP-Verbindung.
+Im Dev-Modus bedient dieselbe Astro-Route die Dateien. Nur die Metadaten werden
+an die Suche übertragen, keine Bild-Binärdaten.
+
+Dateitests:
+
+```sh
+ddev exec php tests/soap-files.php
+php -n tests/soap-snapshot.php
+node --experimental-strip-types --test tests/soapObjects.test.mjs
+```
 
 ### SOAP-Konfiguration
 

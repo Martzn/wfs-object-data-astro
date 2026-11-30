@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/soap-client.php';
+require_once __DIR__ . '/files.php';
 
 class SnapshotUnavailable extends RuntimeException {}
 
@@ -16,10 +17,13 @@ function readDatasetSnapshot(string $path, string $type): array
     if (!is_object($value) || ($value->schemaVersion ?? null) !== 1
         || ($value->type ?? null) !== $type || !is_array($value->records ?? null)
         || !is_string($value->generatedAt ?? null)
-        || !is_object($value->lookups->districts ?? null)) {
+        || !is_object($value->lookups->districts ?? null)
+        || ($value->filesVersion ?? null) !== 1) {
         throw new SnapshotUnavailable('Invalid snapshot.');
     }
-    return (array) $value;
+    $dataset = (array) $value;
+    verifyDatasetFiles($dataset);
+    return $dataset;
 }
 
 function writeDatasetFile(string $path, string $json): void
@@ -81,7 +85,7 @@ function loadSoapDataset(array $config, string $type): array
     }
     $cacheConfig = $config;
     unset($cacheConfig['data_mode']);
-    $key = hash('sha256', 'public-dataset-v3' . serialize($cacheConfig) . $type);
+    $key = hash('sha256', 'public-dataset-v4' . serialize($cacheConfig) . $type);
     $path = $directory . '/' . $key . '.json';
     $lock = fopen($directory . '/' . $key . '.lock', 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot lock API cache.');
@@ -144,9 +148,12 @@ function loadSoapDataset(array $config, string $type): array
                 throw new RuntimeException('SOAP detail failed.');
             }
             if (($record->showInInternet ?? false) !== true) continue;
-            $records[] = publicSoapData($record);
+            $publicRecord = publicSoapData($record);
+            $publicRecord->files = collectSoapFiles($client, $credentials, $record, $type,
+                max(1, (int) ($config['max_file_bytes'] ?? 20 * 1024 * 1024)));
+            $records[] = $publicRecord;
         }
-        $dataset = ['schemaVersion' => 1, 'type' => $type, 'generatedAt' => gmdate('c'),
+        $dataset = ['schemaVersion' => 1, 'filesVersion' => 1, 'type' => $type, 'generatedAt' => gmdate('c'),
             'lookups' => ['districts' => $districts], 'records' => $records];
         $json = json_encode($dataset, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         writeDatasetFile($path, $json);

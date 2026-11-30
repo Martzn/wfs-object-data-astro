@@ -1,4 +1,7 @@
 export default {
+  imagesBox: "Bilder und Pläne",
+  downloadsBox: "Downloads",
+
   spaceGroup: "Flächen und Gebäude",
   transportGroup: "Verkehrsanbindung",
   usageGroup: "Nutzung",

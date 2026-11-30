@@ -1,5 +1,6 @@
 import type { PublicObject } from "../types/objects";
 import { defaultObjectType, type ObjectType } from "./objectTypes";
+import { registerObjectFiles } from "./objectFiles";
 import { mapSoapObject } from "./soapObjects";
 
 // Share pending requests across route modules; builds keep one snapshot per type.
@@ -48,6 +49,7 @@ async function loadObjects(type: ObjectType): Promise<PublicObject[]> {
   const dataset = await response.json();
   if (
     dataset?.schemaVersion !== 1 ||
+    dataset.filesVersion !== 1 ||
     dataset.type !== type ||
     !Array.isArray(dataset.records) ||
     !dataset.lookups?.districts ||
@@ -59,6 +61,7 @@ async function loadObjects(type: ObjectType): Promise<PublicObject[]> {
   ) {
     throw new Error(`Invalid object API dataset (${type}).`);
   }
+  registerObjectFiles(dataset.records, url, type);
   const records = dataset.records.map((record: unknown) =>
     mapSoapObject(record, type, dataset.lookups.districts),
   );

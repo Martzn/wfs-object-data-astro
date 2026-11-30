@@ -10,6 +10,7 @@ return [
     'username' => 'guest',
     'password' => 'guest',
     'cache_ttl_seconds' => 300,
+    'max_file_bytes' => 20 * 1024 * 1024,
     'datasets' => [
         'areas' => ['listField' => 'areas', 'detailOperation' => 'getAreaById', 'detailField' => 'area'],
         'properties' => ['listField' => 'realEstates', 'detailOperation' => 'getRealEstateById', 'detailField' => 'realEstate'],

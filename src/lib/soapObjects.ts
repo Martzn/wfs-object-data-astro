@@ -1,5 +1,6 @@
 import type {
   ObjectContact,
+  ObjectFile,
   PublicObject,
   RegionProfile,
   TransportConnection,
@@ -25,6 +26,42 @@ const number = (value: unknown): number | null => {
   return Number.isFinite(parsed) ? parsed : null;
 };
 const label = (value: unknown, key: string) => text(fields(value)[key]);
+
+export function mapSoapFile(value: unknown): ObjectFile {
+  const file = fields(value);
+  const key = text(file.key);
+  const mime = text(file.mimeType);
+  const expected: Record<string, string> = {
+    jpg: "image/jpeg",
+    png: "image/png",
+    gif: "image/gif",
+    webp: "image/webp",
+    pdf: "application/pdf",
+  };
+  const match = key?.match(/^([a-f0-9]{64})\.(jpg|png|gif|webp|pdf)$/);
+  const size = number(file.size);
+  if (
+    !match ||
+    file.sha256 !== match[1] ||
+    mime !== expected[match[2]] ||
+    size === null ||
+    !Number.isInteger(size) ||
+    size <= 0 ||
+    size > 20 * 1024 * 1024 ||
+    file.kind !== (match[2] === "pdf" ? "document" : "image")
+  )
+    throw new Error("Invalid API file metadata.");
+  return {
+    key: key!,
+    sha256: match[1],
+    mimeType: mime!,
+    kind: file.kind,
+    size,
+    name: text(file.name) ?? key!,
+    description: text(file.description),
+    url: `/object-files/${key}`,
+  };
+}
 
 const meaningful = (value: unknown) => {
   const result = text(value);
@@ -187,6 +224,7 @@ export function mapSoapObject(
     ),
     contacts: contactsFromSoap(row, type),
     regionProfiles: profilesFromSoap(row, type),
+    files: list(row.files).map(mapSoapFile),
     transportConnections: transportFromSoap(row, type),
     address: {
       street: anonymous

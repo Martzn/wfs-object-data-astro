@@ -2,6 +2,7 @@
 import ObjectMap from "../../../../components/ObjectMap.vue";
 import { objectMapUrl } from "../../../../lib/maps";
 import ObjectContactCard from "../../../../components/ObjectContactCard.astro";
+import ObjectFiles from "../../../../components/ObjectFiles.astro";
 import ObjectInfoBox from "../../../../components/ObjectInfoBox.astro";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import { getObjects } from "../../../../lib/objects";
@@ -245,6 +246,7 @@ const mapLink = mapQuery
             <p>{object.description}</p>
           </section>
         )}
+        <ObjectFiles files={object.files} locale={locale} />
       </div>
       <section class="box links related-links">
         <div class="teaser">

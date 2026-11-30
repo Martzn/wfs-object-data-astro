@@ -1,0 +1,95 @@
+---
+import type { ObjectFile } from "../types/objects";
+import type { Locale } from "../i18n/config";
+import { translate } from "../i18n/messages";
+interface Props {
+  files: ObjectFile[];
+  locale: Locale;
+}
+const { files, locale } = Astro.props;
+const t = translate(locale).objectDetails;
+const images = files.filter((file) => file.kind === "image");
+const documents = files.filter((file) => file.kind === "document");
+---
+
+{images.length > 0 && (
+  <section class="box object-files">
+    <h3>{t.imagesBox}</h3>
+    <div class="image-grid">
+      {images.map((file) => (
+        <figure>
+          <a href={file.url} target="_blank" rel="noopener noreferrer">
+            <img
+              src={file.url}
+              alt={file.description ?? file.name}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>{file.description ?? file.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+{documents.length > 0 && (
+  <section class="box object-files">
+    <h3>{t.downloadsBox}</h3>
+    <ul class="download-list">
+      {documents.map((file) => (
+        <li>
+          <a href={file.url} download={file.name}>
+            {file.description ?? file.name}
+          </a>{" "}
+          <span>
+            (PDF · {Math.ceil(file.size / 1024).toLocaleString(locale)} KB)
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .object-files {
+    padding: 30px;
+    min-width: 0;
+  }
+  h3 {
+    margin-top: 0;
+  }
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: #f9f9f9;
+  }
+  figcaption {
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+  }
+  .download-list {
+    padding-left: 20px;
+    margin-bottom: 0;
+  }
+  .download-list li {
+    overflow-wrap: anywhere;
+  }
+  .download-list span {
+    color: #666;
+  }
+  @media (max-width: 767px) {
+    .image-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
