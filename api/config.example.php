@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 // Copy to config.php. This file lives outside the public webroot.
 return [
+    // Enable SOAP error details only for local debugging. Keep false on live servers.
+    'debug' => false,
     // snapshot: read api/var/snapshots/{type}.json without contacting SOAP.
     'data_mode' => 'live',
     'wsdl' => 'https://kwisweb1.saxony.de/KWISwebDataAccess/Service?wsdl',

@@ -21,8 +21,9 @@ try {
     if (!array_key_exists($type, $config['operations'] ?? [])) fileError(400, 'invalid_type');
     set_time_limit(900);
     ini_set('default_socket_timeout', '30');
-    $dataset = loadSoapDataset($config, $type);
-    foreach ($dataset['records'] as $record) {
+    $provider = new SoapDataProvider($config);
+    $soapData = $provider->load($type);
+    foreach ($soapData['records'] as $record) {
         if ((string) $record->identifier !== $id) continue;
         foreach ($record->files ?? [] as $file) {
             if ($file->key !== $key) continue;

@@ -267,3 +267,33 @@ test("preserves public transport, rail connections and future SOAP categories ge
   );
   assert.equal(building.transportConnections[0].categoryId, 999);
 });
+
+test("uses original file names within object paths and disambiguates duplicates", async () => {
+  const { mapSoapFiles } = await import("../src/lib/soapObjects.ts");
+  const asset = (hash, name) => ({
+    key: `${hash}.jpg`,
+    sha256: hash,
+    name,
+    size: 100,
+    mimeType: "image/jpeg",
+    kind: "image",
+  });
+  const a = "a".repeat(64),
+    b = "b".repeat(64);
+  assert.equal(
+    mapSoapFiles([asset(a, "C:\\bilder\\Ansicht Süd.jpg")], "areas", "123")[0]
+      .url,
+    "/object-files/areas/123/Ansicht%20S%C3%BCd.jpg",
+  );
+  const duplicates = mapSoapFiles(
+    [asset(a, "photo.jpg"), asset(b, "photo.jpg")],
+    "areas",
+    "123",
+  );
+  assert.notEqual(duplicates[0].url, duplicates[1].url);
+  assert.ok(duplicates[0].url.endsWith(`photo-${a}.jpg`));
+  assert.equal(
+    mapSoapFiles([asset(a, "../photo.jpg")], "properties", "456")[0].url,
+    "/object-files/properties/456/photo.jpg",
+  );
+});

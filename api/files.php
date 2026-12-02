@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/filesystem.php';
+
 /** Save only verified browser-safe formats; SOAP hexBinary is decoded by ext-soap. */
 function storeSoapFile(string $bytes, string $name, string $kind, ?string $description,
-    string $type, int $objectId, int $limit): object
+    string $type, int $objectId, int $limit, string $directory = __DIR__ . '/var/files'): object
 {
     if ($bytes === '' || strlen($bytes) > $limit) throw new RuntimeException('Invalid file size.');
     $mime = (new finfo(FILEINFO_MIME_TYPE))->buffer($bytes);
@@ -18,7 +20,6 @@ function storeSoapFile(string $bytes, string $name, string $kind, ?string $descr
     }
     $hash = hash('sha256', $bytes);
     $key = $hash . '.' . $extensions[$mime];
-    $directory = __DIR__ . '/var/files';
     if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
         throw new RuntimeException('Cannot create file directory.');
     }
@@ -30,7 +31,7 @@ function storeSoapFile(string $bytes, string $name, string $kind, ?string $descr
 }
 
 function collectSoapFiles(SoapClient $client, array $credentials, object $record,
-    string $type, int $limit): array
+    string $type, int $limit, string $directory = __DIR__ . '/var/files'): array
 {
     $files = [];
     $isArea = $type === 'areas';
@@ -53,7 +54,7 @@ function collectSoapFiles(SoapClient $client, array $credentials, object $record
         }
         if (!is_string($bytes) || $bytes === '') throw new RuntimeException('SOAP image has no data.');
         $files[] = storeSoapFile($bytes, $image->pathAndFile ?? 'image', 'image',
-            trim($image->comment ?? '') ?: null, $type, $record->identifier, $limit);
+            trim($image->comment ?? '') ?: null, $type, $record->identifier, $limit, $directory);
     }
     if ($isArea) {
         $response = $client->__soapCall('getAreaNotesPDFs', [['userInformation' => $credentials, 'id' => $record->identifier]]);
@@ -73,20 +74,20 @@ function collectSoapFiles(SoapClient $client, array $credentials, object $record
             $note = $entry->notes ?? null;
             if (!is_object($note) || !is_string($note->content ?? null)) throw new RuntimeException('Missing PDF data.');
             $files[] = storeSoapFile($note->content, $note->fileNameAndPath ?? 'document.pdf', 'document',
-                trim($note->notes ?? '') ?: null, $type, $record->identifier, $limit);
+                trim($note->notes ?? '') ?: null, $type, $record->identifier, $limit, $directory);
         }
     }
     return $files;
 }
 
-function verifyDatasetFiles(array $dataset): void
+function verifyDatasetFiles(array $dataset, string $directory = __DIR__ . '/var/files'): void
 {
     foreach ($dataset['records'] as $record) {
         foreach ($record->files ?? [] as $file) {
             if (!preg_match('/^[a-f0-9]{64}\.(jpg|png|gif|webp|pdf)$/D', $file->key ?? '')) {
                 throw new SnapshotUnavailable('Invalid snapshot file key.');
             }
-            $path = __DIR__ . '/var/files/' . $file->key;
+            $path = $directory . '/' . $file->key;
             if (!is_file($path) || hash_file('sha256', $path) !== ($file->sha256 ?? null)) {
                 throw new SnapshotUnavailable('Snapshot file is missing or damaged.');
             }

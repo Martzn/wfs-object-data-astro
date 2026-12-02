@@ -27,15 +27,26 @@ Es gibt keinen Ersatzbestand bei API-Fehlern: Seite/Build melden den Fehler.
 
 ### Datenfluss
 
+`api/dataset.php` enthält die Klasse `SoapDataProvider`. Die Endpunkte erzeugen
+sie mit ihrer Konfiguration und rufen ausschließlich `load($type)` auf. Private
+Methoden trennen Moduswahl, Cache-Sperre, Lookups, Listen, Details, Freigaben und
+Snapshot-Speicherung. Der SOAP-Client wird erst erzeugt, wenn tatsächlich ein
+SOAP-Aufruf nötig ist. Tests können einen simulierten Client und ein eigenes
+Speicherverzeichnis übergeben. Die gemeinsame atomare Schreibfunktion liegt in
+`api/filesystem.php`, da sie auch Binärdateien speichert.
+
 `objects.php?type=areas` bzw. `objects.php?type=properties` ruft die konfigurierte
 SOAP-Suche auf, anschließend für jedes freigegebene Objekt `getAreaById` bzw.
 `getRealEstateById`. Die Antwort enthält `{schemaVersion, type, generatedAt,
 records}`; `records` enthält die verschachtelten öffentlichen SOAP-Details.
 Ein fehlgeschlagener Detailabruf bricht die Aktualisierung ab.
-Interne Bemerkungen, Diagnoseinformationen und Bild-Binärdaten werden entfernt.
+Alle SOAP-Felder bleiben erhalten, einschließlich interner Bemerkungen,
+Diagnoseinformationen und freier Listen.
 Nicht freigegebene Relationen werden ausgefiltert; anonymisierte Adressen werden
 nicht ausgegeben. Freigegebene Bilddateien und Flächen-PDFs werden separat
-abgerufen; Binärdaten stehen nicht im Objekt-JSON. Freie Listen werden nicht öffentlich ausgegeben.
+abgerufen und als Dateien bereitgestellt. Welche erhaltenen Felder die Website
+verwendet, entscheidet das Astro-Mapping. Bestehende Snapshots mit zuvor entfernten
+Feldern müssen einmal im Live-Modus erneuert werden.
 
 Die API speichert vollständige Bestände atomar unter `api/var/cache/`
 (außerhalb des Webroots, gitignored). `cache_ttl_seconds` in `config.php`
@@ -107,6 +118,10 @@ WSDL keine entsprechende PDF-Methode. Die aktuellen vier Flächen liefern keine
 PDF-Verknüpfungen; der PDF-Ablauf ist mit Testantworten geprüft.
 
 Die Dateien liegen unter `api/var/files/`, außerhalb des Webroots und gitignored.
+Astro verwendet öffentliche Datei-URLs mit Bestand, Objekt-ID und ursprünglichem
+Dateinamen (`/object-files/areas/60006002/ansicht.jpg`). Unsichere Zeichen werden
+ersetzt; bei gleichen Namen wird der Dateihash ergänzt. Die interne Speicherung
+bleibt hashbasiert.
 Das JSON enthält pro Objekt `files` mit Name, Beschreibung, Größe, MIME-Typ,
 SHA-256, Dateischlüssel und relativer Download-URL. Bilder/PDFs werden nicht in
 JSON eingebettet. Externe Dateipfade aus SOAP werden nicht automatisch abgerufen.
@@ -133,12 +148,22 @@ an die Suche übertragen, keine Bild-Binärdaten.
 Dateitests:
 
 ```sh
+ddev exec php tests/soap-provider.php
+ddev exec php tests/soap-public-data.php
 ddev exec php tests/soap-files.php
 php -n tests/soap-snapshot.php
 node --experimental-strip-types --test tests/soapObjects.test.mjs
 ```
 
 ### SOAP-Konfiguration
+
+`debug` in `api/config.php` ist standardmäßig `false`. Mit `true` enthält die
+JSON-Antwort bei einer SOAP-Exception die konkrete Meldung (`message`) und den
+SOAP-Fehlercode (`faultCode`). Im normalen Modus bleibt die öffentliche Antwort
+allgemein. Die Diagnose wird in beiden Modi im PHP-Serverlog protokolliert.
+Bekannte konfigurierte Zugangsdaten werden dabei ersetzt; SOAP-Details und
+Stacktraces werden nicht ausgegeben. Debug nur lokal aktivieren. Ein Wechsel
+der Debug-Einstellung verändert den Daten-Cache nicht.
 
 Die WSDL ist `https://kwisweb1.saxony.de/KWISwebDataAccess/Service?wsdl`.
 Die Beispielkonfiguration verwendet den dokumentierten öffentlichen Lesezugang

@@ -68,6 +68,41 @@ export function mapSoapFile(value: unknown): ObjectFile {
   };
 }
 
+export function mapSoapFiles(
+  values: unknown[],
+  type: string,
+  objectId: string,
+): ObjectFile[] {
+  const files = values.map(mapSoapFile);
+  const names = files.map((file) => {
+    const basename = file.name.replace(/\\/g, "/").split("/").pop() ?? "";
+    return (
+      basename
+        .replace(/[<>:"/\\|?*#%\x00-\x1f]/g, "_")
+        .replace(/^\.+/, "_")
+        .trim() || file.key
+    );
+  });
+  return files.map((file, index) => {
+    let name = names[index];
+    if (
+      names.filter(
+        (candidate) => candidate.toLowerCase() === name.toLowerCase(),
+      ).length > 1
+    ) {
+      const dot = name.lastIndexOf(".");
+      name =
+        dot > 0
+          ? `${name.slice(0, dot)}-${file.sha256}${name.slice(dot)}`
+          : `${name}-${file.sha256}`;
+    }
+    return {
+      ...file,
+      url: `/object-files/${type}/${objectId}/${encodeURIComponent(name)}`,
+    };
+  });
+}
+
 const meaningful = (value: unknown) => {
   const result = text(value);
   return result && !/^[-–]?\s*keine (angabe|zuordnung)\s*[-–]?$/i.test(result)
@@ -219,7 +254,7 @@ export function mapSoapObject(
     ),
     contacts: contactsFromSoap(row, type),
     regionProfiles: profilesFromSoap(row, type),
-    files: list(row.files).map(mapSoapFile),
+    files: mapSoapFiles(list(row.files), type, String(row.identifier)),
     transportConnections: transportFromSoap(row, type),
     address: {
       street: anonymous

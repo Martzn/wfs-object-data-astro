@@ -12,9 +12,11 @@ export const getStaticPaths = (async () => {
   const files = new Map<string, ObjectFile>();
   for (const records of datasets)
     for (const record of records)
-      for (const file of record.files) files.set(file.key, file);
+      for (const file of record.files) files.set(file.url, file);
   return [...files.values()].map((file) => ({
-    params: { file: file.key },
+    params: {
+      file: decodeURIComponent(file.url.slice("/object-files/".length)),
+    },
     props: { file },
   }));
 }) satisfies GetStaticPaths;
