@@ -163,8 +163,9 @@ test("retains multiple published transport links, zero distances and valid conta
   assert.equal(object.transportConnections.length, 4);
   assert.equal(object.transportConnections[0].distanceKm, 0);
   assert.equal(
-    object.transportConnections.filter((item) => item.kind === "airport")
-      .length,
+    object.transportConnections.filter((item) =>
+      item.category?.includes("Flughafen"),
+    ).length,
     2,
   );
   assert.equal(object.transportConnections.at(-1).distanceKm, null);
@@ -181,7 +182,7 @@ test("retains multiple published transport links, zero distances and valid conta
     },
     "properties",
   );
-  assert.equal(building.transportConnections[0].kind, "motorway");
+  assert.equal(building.transportConnections[0].category, "Autobahn");
   assert.equal(building.details.contamination, null);
   assert.equal(building.details.desiredSettlement, null);
 });
@@ -208,4 +209,61 @@ test("exposes local asset URLs and rejects unsafe file metadata", async () => {
   ]) {
     assert.throws(() => mapSoapFile(invalid));
   }
+});
+
+test("preserves public transport, rail connections and future SOAP categories generically", () => {
+  const connection = (id, category, sortOrder, published = true) => ({
+    transportCat: { identifier: id, transportCat: category, sortOrder },
+    transportCatName: `${category} connection`,
+    transportCatDistance: "0.5",
+    transportCatRemarks: "Note",
+    useTransportCatInternet: published,
+  });
+  const mapped = mapSoapObject(
+    {
+      identifier: 1,
+      areaName: "Area",
+      showInInternet: true,
+      areaTransportCats: [
+        connection(999, "Neue Verkehrskategorie", 3),
+        connection(1, "öffentlicher Nahverkehr", 1),
+        connection(17, "Gleisanschluß", 2),
+        connection(888, "Hidden", 4, false),
+        {
+          transportCat: {
+            identifier: 777,
+            transportCat: "Nur Kategorie",
+            sortOrder: 5,
+          },
+          useTransportCatInternet: true,
+        },
+      ],
+    },
+    "areas",
+  );
+  assert.deepEqual(
+    mapped.transportConnections.map((item) => item.categoryId),
+    [1, 17, 999, 777],
+  );
+  assert.equal(
+    mapped.transportConnections[0].category,
+    "öffentlicher Nahverkehr",
+  );
+  assert.equal(
+    mapped.transportConnections[2].category,
+    "Neue Verkehrskategorie",
+  );
+  assert.equal(mapped.transportConnections[2].notes, "Note");
+  assert.equal(mapped.transportConnections[2].distanceKm, 0.5);
+  assert.equal("kind" in mapped.transportConnections[0], false);
+  const building = mapSoapObject(
+    {
+      identifier: 2,
+      realEstateName: "Building",
+      showInInternet: true,
+      realEstateTransportCats: [connection(999, "Neue Verkehrskategorie", 0)],
+    },
+    "properties",
+  );
+  assert.equal(building.transportConnections[0].categoryId, 999);
 });

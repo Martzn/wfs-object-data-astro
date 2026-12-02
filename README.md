@@ -80,6 +80,11 @@ die ersten fünf Stellen des Gemeindeschlüssels darüber zu. Es gibt keine fest
 Namenstabelle; bei unbekannten Schlüsseln bleibt der Landkreis leer. Auch
 Snapshots enthalten den Lookup. Ältere Snapshots ohne Lookup müssen einmal im
 Live-Modus erneuert werden.
+Verkehrsanbindungen werden vollständig als generische Liste übernommen:
+`categoryId`, `category` (SOAP-Originalbezeichnung), `name`, `distanceKm` und
+`notes`. Neue Kategorien benötigen keine Mapper-Erweiterung. Die Merkmale
+zeigen alle befüllten Kategorien gruppiert an; die Entfernungsfilter wählen
+weiterhin gezielt Autobahn und Flughäfen aus. Freigaben bleiben Voraussetzung.
 
 Astro erzeugt weiterhin `/areas.json` und `/properties.json` als Suchdaten für
 den Browser sowie statische Detailseiten. Diese Dateien sind Build-Ergebnisse,

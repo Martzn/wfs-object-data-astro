@@ -44,24 +44,31 @@ const area = (value: number | null | undefined) =>
   typeof value === "number" && Number.isFinite(value) && value > 0
     ? `${value.toLocaleString(locale)} m²`
     : null;
-const transportValue = (
-  kind: "station" | "federalRoad" | "motorway" | "airport",
-) => {
-  const values = object.transportConnections
-    .filter((connection) => connection.kind === kind)
-    .map((connection) =>
-      [
-        connection.name,
-        connection.distanceKm !== null
-          ? `${connection.distanceKm.toLocaleString(locale)} km`
-          : null,
-        connection.notes,
-      ]
-        .filter(Boolean)
-        .join(" – "),
-    );
-  return values.length ? values.join("\n") : null;
-};
+// Keep every SOAP category; combine multiple connections under its original label.
+const transportGroups = new Map<string, { label: string; values: string[] }>();
+for (const connection of object.transportConnections) {
+  const key = `${connection.categoryId ?? ""}:${connection.category ?? ""}`;
+  const group = transportGroups.get(key) ?? {
+    label: connection.category ?? t.otherTransport,
+    values: [],
+  };
+  const value = [
+    connection.name,
+    connection.distanceKm !== null
+      ? `${connection.distanceKm.toLocaleString(locale)} km`
+      : null,
+    connection.notes,
+  ]
+    .filter(Boolean)
+    .join(" – ");
+  if (value) group.values.push(value);
+  transportGroups.set(key, group);
+}
+const transportRows = [...transportGroups.values()].map((group) => ({
+  group: "transport",
+  label: group.label,
+  value: group.values.join("\n"),
+}));
 const featureRows = [
   {
     group: "location",
@@ -135,14 +142,7 @@ const featureRows = [
         },
       ]),
 
-  { group: "transport", label: t.station, value: transportValue("station") },
-  {
-    group: "transport",
-    label: t.federalRoad,
-    value: transportValue("federalRoad"),
-  },
-  { group: "transport", label: t.motorway, value: transportValue("motorway") },
-  { group: "transport", label: t.airport, value: transportValue("airport") },
+  ...transportRows,
   {
     group: "usage",
     label: t.contamination,

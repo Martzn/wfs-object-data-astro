@@ -12,7 +12,8 @@ export interface CommonDetails {
   desiredSettlement: string | null;
 }
 export interface TransportConnection {
-  kind: "station" | "federalRoad" | "motorway" | "airport";
+  categoryId: number | null;
+  category: string | null;
   name: string | null;
   distanceKm: number | null;
   notes: string | null;

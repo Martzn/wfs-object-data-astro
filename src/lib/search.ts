@@ -192,15 +192,26 @@ export function filterObjects(
       return false;
     if (min !== null && area !== null && area < min) return false;
     if (max !== null && area !== null && area > max) return false;
-    for (const [kind, limit] of [
-      ["motorway", maxMotorway],
-      ["airport", maxAirport],
+    for (const [isCategory, limit] of [
+      [
+        (connection: SearchObject["transportConnections"][number]) =>
+          connection.categoryId === 14 ||
+          connection.category?.toLocaleLowerCase("de") === "autobahn",
+        maxMotorway,
+      ],
+      [
+        (connection: SearchObject["transportConnections"][number]) =>
+          connection.categoryId === 2 ||
+          connection.category?.toLocaleLowerCase("de").includes("flughafen") ===
+            true,
+        maxAirport,
+      ],
     ] as const) {
       if (
         limit !== null &&
         !object.transportConnections.some(
           (connection) =>
-            connection.kind === kind &&
+            isCategory(connection) &&
             connection.distanceKm !== null &&
             Number.isFinite(connection.distanceKm) &&
             connection.distanceKm >= 0 &&

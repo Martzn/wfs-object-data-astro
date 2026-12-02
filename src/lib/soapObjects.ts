@@ -16,7 +16,12 @@ const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const text = (value: unknown): string | null =>
   typeof value === "string" && value.trim() ? value.trim() : null;
 const number = (value: unknown): number | null => {
-  if (value === null || value === undefined || value === "") return null;
+  if (
+    value === null ||
+    value === undefined ||
+    (typeof value === "string" && value.trim() === "")
+  )
+    return null;
   const parsed =
     typeof value === "number"
       ? value
@@ -163,32 +168,22 @@ function transportFromSoap(
   )
     .map(fields)
     .filter((item) => item.useTransportCatInternet === true)
-    .sort((a, b) => (number(a.sortOrder) ?? 0) - (number(b.sortOrder) ?? 0))
-    .flatMap((item) => {
-      const category = label(item.transportCat, "transportCat")?.toLowerCase();
-      const kind: TransportConnection["kind"] | null =
-        category === "bahnhof"
-          ? "station"
-          : category === "bundesstraße"
-            ? "federalRoad"
-            : category === "autobahn"
-              ? "motorway"
-              : category?.includes("flughafen")
-                ? "airport"
-                : null;
-      if (!kind) return [];
+    .sort(
+      (a, b) =>
+        (number(a.sortOrder) ?? number(fields(a.transportCat).sortOrder) ?? 0) -
+        (number(b.sortOrder) ?? number(fields(b.transportCat).sortOrder) ?? 0),
+    )
+    .map((item) => {
+      const category = fields(item.transportCat);
       const distance = number(item.transportCatDistance);
       const connection = {
-        kind,
+        categoryId: number(category.identifier),
+        category: meaningful(category.transportCat),
         name: meaningful(item.transportCatName),
         distanceKm: distance !== null && distance >= 0 ? distance : null,
         notes: meaningful(item.transportCatRemarks),
       };
-      return connection.name ||
-        connection.distanceKm !== null ||
-        connection.notes
-        ? [connection]
-        : [];
+      return connection;
     });
 }
 
